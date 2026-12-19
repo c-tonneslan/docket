@@ -109,11 +109,16 @@ def test_probes_setting_does_not_leak_past_the_transaction(seeded):
 
     civic_db, chunk_id = seeded
     with psycopg.connect(settings.civic_database_url, autocommit=True) as conn:
+        # Load pgvector in this session first so its GUC exists, then read the
+        # session's value (the default differs across pgvector versions).
+        conn.execute("SELECT '[1]'::vector")
+        show = "SELECT current_setting('ivfflat.probes', true)"
+        before = conn.execute(show).fetchone()[0]
         ids = retrieval._dense_candidates(conn, [0.01] * civic_db.EMBEDDING_DIM, 5, probes=37)
-        after = conn.execute("SELECT current_setting('ivfflat.probes', true)").fetchone()[0]
+        after = conn.execute(show).fetchone()[0]
     assert chunk_id in ids
-    # Back to pgvector's default (or unset if the GUC was never loaded), not 37.
-    assert after in (None, "", "1")
+    assert before != "37"
+    assert after == before
 
 
 @pytest.fixture

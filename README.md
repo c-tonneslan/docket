@@ -200,6 +200,10 @@ no gold record in the context, so refusing was the right call.
   records, which tends to favour retrieval. A missed duplicate record would count as a false miss.
 - The probes and cut-off sweeps use titles as stand-in queries. Real questions are worded differently
   from titles, and ANN recall on them may be a little lower than on titles.
+- The eval ran on pgvector 0.8.3, where the `ivfflat.probes` default is 1. pgvector 1.0.0 (the
+  current `pgvector/pgvector:pg16` image, which CI uses) reports a default of -1. Docket now sets
+  probes explicitly on every vector query, so it no longer depends on that default, but the
+  before-fix numbers are specific to 0.8.3.
 - Latency is from one machine with warm caches and nothing else running. The HF Space deployment
   will be slower in absolute terms.
 - Refusal and citation numbers come from a single run of one 8B local model. Retrieval results are
