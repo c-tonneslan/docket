@@ -1,0 +1,1297 @@
+{
+  "date": "2026-12-19",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "candidate_k": 20,
+  "rrf": {
+    "k": 60,
+    "lexical_weight": 1.0,
+    "dense_weight": 0.5
+  },
+  "jurisdiction": null,
+  "ivfflat_probes": 100,
+  "corpus": {
+    "documents": {
+      "chicago": {
+        "count": 400,
+        "intro_min": "2023-05-24",
+        "intro_max": "2023-06-21"
+      },
+      "phila": {
+        "count": 14338,
+        "intro_min": "2012-03-08",
+        "intro_max": "2026-06-11"
+      }
+    },
+    "chunks": 83502
+  },
+  "n_questions": 32,
+  "summary": {
+    "lexical": {
+      "hit@1": 0.0,
+      "hit@3": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "mrr": 0.0
+    },
+    "dense": {
+      "hit@1": 0.5625,
+      "hit@3": 0.78125,
+      "hit@5": 0.84375,
+      "hit@10": 0.875,
+      "mrr": 0.6880839646464646
+    },
+    "hybrid": {
+      "hit@1": 0.5625,
+      "hit@3": 0.78125,
+      "hit@5": 0.84375,
+      "hit@10": 0.875,
+      "mrr": 0.6880839646464646
+    }
+  },
+  "by_tag": {
+    "exact": {
+      "n": 14,
+      "lexical": {
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "hit@10": 0.0,
+        "mrr": 0.0
+      },
+      "dense": {
+        "hit@1": 0.6428571428571429,
+        "hit@3": 0.9285714285714286,
+        "hit@5": 0.9285714285714286,
+        "hit@10": 1.0,
+        "mrr": 0.7936507936507936
+      },
+      "hybrid": {
+        "hit@1": 0.6428571428571429,
+        "hit@3": 0.9285714285714286,
+        "hit@5": 0.9285714285714286,
+        "hit@10": 1.0,
+        "mrr": 0.7936507936507936
+      }
+    },
+    "paraphrase": {
+      "n": 18,
+      "lexical": {
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "hit@10": 0.0,
+        "mrr": 0.0
+      },
+      "dense": {
+        "hit@1": 0.5,
+        "hit@3": 0.6666666666666666,
+        "hit@5": 0.7777777777777778,
+        "hit@10": 0.7777777777777778,
+        "mrr": 0.6059764309764311
+      },
+      "hybrid": {
+        "hit@1": 0.5,
+        "hit@3": 0.6666666666666666,
+        "hit@5": 0.7777777777777778,
+        "hit@10": 0.7777777777777778,
+        "mrr": 0.6059764309764311
+      }
+    }
+  },
+  "ctx_at_6": null,
+  "per_question": [
+    {
+      "id": "q01",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Which ordinance set up a city framework for studying and reporting on whether pollution and other environmental harms fall unequally on certain communities?",
+      "gold": [
+        "170712"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "170712",
+          "220078",
+          "250002",
+          "180785",
+          "240001"
+        ],
+        "n_docs": 14
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "170712",
+          "220078",
+          "250002",
+          "180785",
+          "240001"
+        ],
+        "n_docs": 14
+      }
+    },
+    {
+      "id": "q02",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Is there a law that bars police officers from masking their faces and requires them to show a badge?",
+      "gold": [
+        "260060"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "260060",
+          "230510",
+          "200022",
+          "200267",
+          "230062"
+        ],
+        "n_docs": 8
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "260060",
+          "230510",
+          "200022",
+          "200267",
+          "230062"
+        ],
+        "n_docs": 8
+      }
+    },
+    {
+      "id": "q03",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "What ordinance first regulated app-based meal delivery companies and required them to disclose charges to customers?",
+      "gold": [
+        "200344"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 2,
+        "top5": [
+          "260526",
+          "200344",
+          "230152",
+          "260640",
+          "180943"
+        ],
+        "n_docs": 11
+      },
+      "hybrid": {
+        "rank": 2,
+        "top5": [
+          "260526",
+          "200344",
+          "230152",
+          "260640",
+          "180943"
+        ],
+        "n_docs": 11
+      }
+    },
+    {
+      "id": "q04",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Which bill made drugstores keep overdose-reversal medication in stock and post a notice telling customers about it?",
+      "gold": [
+        "180695"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 5,
+        "top5": [
+          "190003",
+          "190715",
+          "230569",
+          "230675",
+          "180695"
+        ],
+        "n_docs": 15
+      },
+      "hybrid": {
+        "rank": 5,
+        "top5": [
+          "190003",
+          "190715",
+          "230569",
+          "230675",
+          "180695"
+        ],
+        "n_docs": 15
+      }
+    },
+    {
+      "id": "q05",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which bill authorized a bike lane on North 22nd Street between Spring Garden Street and Green Street?",
+      "gold": [
+        "250005"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 2,
+        "top5": [
+          "210502",
+          "250005",
+          "190063",
+          "200199",
+          "120532"
+        ],
+        "n_docs": 17
+      },
+      "hybrid": {
+        "rank": 2,
+        "top5": [
+          "210502",
+          "250005",
+          "190063",
+          "200199",
+          "120532"
+        ],
+        "n_docs": 17
+      }
+    },
+    {
+      "id": "q06",
+      "tags": [
+        "exact"
+      ],
+      "query": "What legislation allowed an outdoor sidewalk cafe at 4615 Woodland Avenue?",
+      "gold": [
+        "120325",
+        "120375"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "120375",
+          "120325",
+          "260461",
+          "250835",
+          "150702"
+        ],
+        "n_docs": 20
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "120375",
+          "120325",
+          "260461",
+          "250835",
+          "150702"
+        ],
+        "n_docs": 20
+      }
+    },
+    {
+      "id": "q07",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Did Council use its option under state law to keep mini-casinos out of the city?",
+      "gold": [
+        "171090"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 3,
+        "top5": [
+          "220109",
+          "171089",
+          "171090",
+          "150766",
+          "210913"
+        ],
+        "n_docs": 17
+      },
+      "hybrid": {
+        "rank": 3,
+        "top5": [
+          "220109",
+          "171089",
+          "171090",
+          "150766",
+          "210913"
+        ],
+        "n_docs": 17
+      }
+    },
+    {
+      "id": "q08",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "What ordinance changed how many members the zoning appeals board needs present to hold a hearing or take action?",
+      "gold": [
+        "240466",
+        "240463"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "240463",
+          "200082",
+          "250293",
+          "240466",
+          "240656"
+        ],
+        "n_docs": 16
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "240463",
+          "200082",
+          "250293",
+          "240466",
+          "240656"
+        ],
+        "n_docs": 16
+      }
+    },
+    {
+      "id": "q09",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which bill proposed banning truck parking on Gilbert Street between East Sedgwick Street and East Mount Pleasant Avenue?",
+      "gold": [
+        "130904"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "130904",
+          "130690",
+          "130581",
+          "120853",
+          "120852"
+        ],
+        "n_docs": 20
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "130904",
+          "130690",
+          "130581",
+          "120853",
+          "120852"
+        ],
+        "n_docs": 20
+      }
+    },
+    {
+      "id": "q10",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which resolution appointed Michelle Enix-Kenney, and to what body?",
+      "gold": [
+        "250252"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "250252",
+          "140797",
+          "210189",
+          "130595",
+          "200138"
+        ],
+        "n_docs": 20
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "250252",
+          "140797",
+          "210189",
+          "130595",
+          "200138"
+        ],
+        "n_docs": 20
+      }
+    },
+    {
+      "id": "q11",
+      "tags": [
+        "exact"
+      ],
+      "query": "Did a Council committee schedule hearings about the abrupt shutdown of UArts and what it means for students and staff?",
+      "gold": [
+        "240601"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "240601",
+          "130608",
+          "240105",
+          "250016",
+          "230704"
+        ],
+        "n_docs": 18
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "240601",
+          "130608",
+          "240105",
+          "250016",
+          "230704"
+        ],
+        "n_docs": 18
+      }
+    },
+    {
+      "id": "q12",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which resolution called for a hearing on the Revive I-95 plan?",
+      "gold": [
+        "190796"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "190796",
+          "160796",
+          "260044",
+          "150466-A",
+          "210717"
+        ],
+        "n_docs": 19
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "190796",
+          "160796",
+          "260044",
+          "150466-A",
+          "210717"
+        ],
+        "n_docs": 19
+      }
+    },
+    {
+      "id": "q13",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Was there a proposal to regulate how car repair garages park customer vehicles in the city?",
+      "gold": [
+        "210639"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "210639",
+          "210672",
+          "200025",
+          "160844",
+          "251103"
+        ],
+        "n_docs": 15
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "210639",
+          "210672",
+          "200025",
+          "160844",
+          "251103"
+        ],
+        "n_docs": 15
+      }
+    },
+    {
+      "id": "q14",
+      "tags": [
+        "exact"
+      ],
+      "query": "What bill authorized a contract for hosting and managed services for the OnePhilly payroll and HR system?",
+      "gold": [
+        "220521"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "220521",
+          "220559",
+          "190818",
+          "210203",
+          "200636"
+        ],
+        "n_docs": 17
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "220521",
+          "220559",
+          "190818",
+          "210203",
+          "200636"
+        ],
+        "n_docs": 17
+      }
+    },
+    {
+      "id": "q15",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which ordinance changed the definition of net income for the school income tax with respect to S corporation distributions?",
+      "gold": [
+        "140884"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "140884",
+          "140828",
+          "120855",
+          "160027",
+          "130696"
+        ],
+        "n_docs": 18
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "140884",
+          "140828",
+          "120855",
+          "160027",
+          "130696"
+        ],
+        "n_docs": 18
+      }
+    },
+    {
+      "id": "q16",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Which ordinance split the affordable housing fund into separate accounts depending on whether money came from deed recording fees or other sources?",
+      "gold": [
+        "180739"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 11,
+        "top5": [
+          "240068",
+          "140443",
+          "220287",
+          "130805",
+          "210524"
+        ],
+        "n_docs": 15
+      },
+      "hybrid": {
+        "rank": 11,
+        "top5": [
+          "240068",
+          "140443",
+          "220287",
+          "130805",
+          "210524"
+        ],
+        "n_docs": 15
+      }
+    },
+    {
+      "id": "q17",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Was there a bill requiring contractors to recycle the waste left over from building and tearing down structures?",
+      "gold": [
+        "130058"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 2,
+        "top5": [
+          "250768",
+          "130058",
+          "150275",
+          "150748",
+          "150761"
+        ],
+        "n_docs": 9
+      },
+      "hybrid": {
+        "rank": 2,
+        "top5": [
+          "250768",
+          "130058",
+          "150275",
+          "150748",
+          "150761"
+        ],
+        "n_docs": 9
+      }
+    },
+    {
+      "id": "q18",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which bills revised the hospital assessment and let the health department sign an intergovernmental agreement with the state Department of Human Services?",
+      "gold": [
+        "190440",
+        "240467"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "190440",
+          "240489",
+          "240467",
+          "220529",
+          "190353"
+        ],
+        "n_docs": 11
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "190440",
+          "240489",
+          "240467",
+          "220529",
+          "190353"
+        ],
+        "n_docs": 11
+      }
+    },
+    {
+      "id": "q19",
+      "tags": [
+        "exact"
+      ],
+      "query": "What honorary name was given to the stretch of Firth Street near Sydenham Street?",
+      "gold": [
+        "250548"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 9,
+        "top5": [
+          "O2023-2237",
+          "O2023-2280",
+          "160519",
+          "230215",
+          "190312"
+        ],
+        "n_docs": 19
+      },
+      "hybrid": {
+        "rank": 9,
+        "top5": [
+          "O2023-2237",
+          "O2023-2280",
+          "160519",
+          "230215",
+          "190312"
+        ],
+        "n_docs": 19
+      }
+    },
+    {
+      "id": "q20",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which resolution put Daniel Connor on a special services district board?",
+      "gold": [
+        "160488"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 2,
+        "top5": [
+          "160593",
+          "160488",
+          "220030",
+          "170136",
+          "160353"
+        ],
+        "n_docs": 20
+      },
+      "hybrid": {
+        "rank": 2,
+        "top5": [
+          "160593",
+          "160488",
+          "220030",
+          "170136",
+          "160353"
+        ],
+        "n_docs": 20
+      }
+    },
+    {
+      "id": "q21",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Which resolution mourned the Temple University police officer killed on duty in February 2023?",
+      "gold": [
+        "230140",
+        "230224"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "230140",
+          "230224",
+          "230658",
+          "200504",
+          "200445"
+        ],
+        "n_docs": 15
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "230140",
+          "230224",
+          "230658",
+          "200504",
+          "200445"
+        ],
+        "n_docs": 15
+      }
+    },
+    {
+      "id": "q22",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Which resolution remembered the Temple professor who took part in the 1971 break-in that exposed FBI spying on ordinary citizens?",
+      "gold": [
+        "180631"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "180631",
+          "230140",
+          "250120",
+          "120239",
+          "230224"
+        ],
+        "n_docs": 10
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "180631",
+          "230140",
+          "250120",
+          "120239",
+          "230224"
+        ],
+        "n_docs": 10
+      }
+    },
+    {
+      "id": "q23",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Which resolution set up a special Council committee to look at children being removed from their families by the child welfare system?",
+      "gold": [
+        "190798",
+        "190346-A",
+        "190779",
+        "250361"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "190779",
+          "190346-A",
+          "250556",
+          "210914",
+          "250361"
+        ],
+        "n_docs": 11
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "190779",
+          "190346-A",
+          "250556",
+          "210914",
+          "250361"
+        ],
+        "n_docs": 11
+      }
+    },
+    {
+      "id": "q24",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Did Council authorize hearings into racial bias in real estate development?",
+      "gold": [
+        "220094"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 12,
+        "top5": [
+          "210208",
+          "130735",
+          "210395",
+          "260101",
+          "130055"
+        ],
+        "n_docs": 15
+      },
+      "hybrid": {
+        "rank": 12,
+        "top5": [
+          "210208",
+          "130735",
+          "210395",
+          "260101",
+          "130055"
+        ],
+        "n_docs": 15
+      }
+    },
+    {
+      "id": "q25",
+      "tags": [
+        "exact"
+      ],
+      "query": "What bill dealt with DROP eligibility for newly hired city employees?",
+      "gold": [
+        "180821"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "180821",
+          "130744-A",
+          "240088",
+          "220813",
+          "150720"
+        ],
+        "n_docs": 16
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "180821",
+          "130744-A",
+          "240088",
+          "220813",
+          "150720"
+        ],
+        "n_docs": 16
+      }
+    },
+    {
+      "id": "q26",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Which ordinance required the Finance Director's yearly report on minority and women contractor participation to include more information?",
+      "gold": [
+        "120616"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": null,
+        "top5": [
+          "200590-A",
+          "230435",
+          "250324",
+          "200589-A",
+          "200556"
+        ],
+        "n_docs": 16
+      },
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "200590-A",
+          "230435",
+          "250324",
+          "200589-A",
+          "200556"
+        ],
+        "n_docs": 16
+      }
+    },
+    {
+      "id": "q27",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which bill allowed sidewalk cafe encroachments near 400 E Girard Ave?",
+      "gold": [
+        "250842"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 2,
+        "top5": [
+          "190161",
+          "250842",
+          "130300",
+          "250576",
+          "250918"
+        ],
+        "n_docs": 19
+      },
+      "hybrid": {
+        "rank": 2,
+        "top5": [
+          "190161",
+          "250842",
+          "130300",
+          "250576",
+          "250918"
+        ],
+        "n_docs": 19
+      }
+    },
+    {
+      "id": "q28",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "What bill made it a separate offense to be a repeat property owner who keeps ignoring housing maintenance violations?",
+      "gold": [
+        "160365-A"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 5,
+        "top5": [
+          "250330-AA",
+          "140780",
+          "260565",
+          "180936-A",
+          "160365-A"
+        ],
+        "n_docs": 17
+      },
+      "hybrid": {
+        "rank": 5,
+        "top5": [
+          "250330-AA",
+          "140780",
+          "260565",
+          "180936-A",
+          "160365-A"
+        ],
+        "n_docs": 17
+      }
+    },
+    {
+      "id": "q29",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which resolution urged the State Senate to pass House Bill 1130?",
+      "gold": [
+        "240308"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 2,
+        "top5": [
+          "220787",
+          "240308",
+          "240629",
+          "210935",
+          "210011"
+        ],
+        "n_docs": 20
+      },
+      "hybrid": {
+        "rank": 2,
+        "top5": [
+          "220787",
+          "240308",
+          "240629",
+          "210935",
+          "210011"
+        ],
+        "n_docs": 20
+      }
+    },
+    {
+      "id": "q30",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Did Council ask Harrisburg to give full property tax relief to disabled veterans no matter when their disability happened?",
+      "gold": [
+        "150831"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "150831",
+          "140177",
+          "130791",
+          "150631",
+          "140794"
+        ],
+        "n_docs": 15
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "150831",
+          "140177",
+          "130791",
+          "150631",
+          "140794"
+        ],
+        "n_docs": 15
+      }
+    },
+    {
+      "id": "q31",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Did a Council committee hold hearings on the recommendations from the group that studied the local music business?",
+      "gold": [
+        "190686",
+        "200175"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": null,
+        "top5": [
+          "230051",
+          "150034",
+          "230657",
+          "120260",
+          "180709"
+        ],
+        "n_docs": 20
+      },
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "230051",
+          "150034",
+          "230657",
+          "120260",
+          "180709"
+        ],
+        "n_docs": 20
+      }
+    },
+    {
+      "id": "q32",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Is there a day set aside to honor the workers who build and repair electric power lines?",
+      "gold": [
+        "260321"
+      ],
+      "lexical": {
+        "rank": null,
+        "top5": [],
+        "n_docs": 0
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "260321",
+          "171053",
+          "250260",
+          "181026",
+          "180667"
+        ],
+        "n_docs": 16
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "260321",
+          "171053",
+          "250260",
+          "181026",
+          "180667"
+        ],
+        "n_docs": 16
+      }
+    }
+  ],
+  "python": "3.13.12"
+}
