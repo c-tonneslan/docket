@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: tf
+          POSTGRES_PASSWORD: tf
+          POSTGRES_DB: civicscope
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U tf -d civicscope"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CIVIC_DATABASE_URL: postgresql://tf:tf@localhost:5432/civicscope
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest -q -rs
