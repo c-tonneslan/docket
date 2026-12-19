@@ -12,7 +12,7 @@ Currently covers **Philadelphia City Council** legislation (via the Legistar pub
 
 ## Status
 
-Working Philadelphia slice: full-text ingestion → hybrid retrieval → cited answers → web UI, on a $0 local stack (Postgres + pgvector + Ollama). **617 tests** on the civic modules. See [`docs/CIVIC_CONTEXT.md`](docs/CIVIC_CONTEXT.md) for the full architecture, test inventory, and roadmap.
+Working Philadelphia slice: full-text ingestion → hybrid retrieval → cited answers → web UI, on a $0 local stack (Postgres + pgvector + Ollama). **809 tests** (786 on the civic modules, 23 on the original tasks/auth/health API). See [`docs/CIVIC_CONTEXT.md`](docs/CIVIC_CONTEXT.md) for the full architecture, test inventory, and roadmap.
 
 ## Quickstart (local)
 
