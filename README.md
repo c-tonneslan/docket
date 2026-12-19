@@ -69,3 +69,7 @@ an HTTP 500. Whitespace-only questions are rejected at validation.
 - Background-job ingestion (scheduled refresh)
 
 Built as a full-stack learning and portfolio project.
+
+## License
+
+MIT
