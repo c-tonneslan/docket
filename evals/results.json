@@ -1,0 +1,2010 @@
+{
+  "date": "2026-12-19",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "candidate_k": 20,
+  "rrf": {
+    "k": 60,
+    "lexical_weight": 1.0,
+    "dense_weight": 1.0
+  },
+  "jurisdiction": null,
+  "ivfflat_probes": 40,
+  "corpus": {
+    "documents": {
+      "chicago": {
+        "count": 400,
+        "intro_min": "2023-05-24",
+        "intro_max": "2023-06-21"
+      },
+      "phila": {
+        "count": 14338,
+        "intro_min": "2012-03-08",
+        "intro_max": "2026-06-11"
+      }
+    },
+    "chunks": 83502
+  },
+  "n_questions": 32,
+  "summary": {
+    "lexical": {
+      "hit@1": 0.09375,
+      "hit@3": 0.1875,
+      "hit@5": 0.21875,
+      "hit@10": 0.3125,
+      "mrr": 0.16276041666666666
+    },
+    "dense": {
+      "hit@1": 0.5625,
+      "hit@3": 0.78125,
+      "hit@5": 0.84375,
+      "hit@10": 0.875,
+      "mrr": 0.6890760281385281
+    },
+    "hybrid": {
+      "hit@1": 0.40625,
+      "hit@3": 0.71875,
+      "hit@5": 0.78125,
+      "hit@10": 0.84375,
+      "mrr": 0.5590356691919192
+    }
+  },
+  "by_tag": {
+    "exact": {
+      "n": 14,
+      "lexical": {
+        "hit@1": 0.07142857142857142,
+        "hit@3": 0.14285714285714285,
+        "hit@5": 0.14285714285714285,
+        "hit@10": 0.21428571428571427,
+        "mrr": 0.12083333333333333
+      },
+      "dense": {
+        "hit@1": 0.6428571428571429,
+        "hit@3": 0.9285714285714286,
+        "hit@5": 0.9285714285714286,
+        "hit@10": 1.0,
+        "mrr": 0.7959183673469388
+      },
+      "hybrid": {
+        "hit@1": 0.5,
+        "hit@3": 0.8571428571428571,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "mrr": 0.6630952380952381
+      }
+    },
+    "paraphrase": {
+      "n": 18,
+      "lexical": {
+        "hit@1": 0.1111111111111111,
+        "hit@3": 0.2222222222222222,
+        "hit@5": 0.2777777777777778,
+        "hit@10": 0.3888888888888889,
+        "mrr": 0.19537037037037036
+      },
+      "dense": {
+        "hit@1": 0.5,
+        "hit@3": 0.6666666666666666,
+        "hit@5": 0.7777777777777778,
+        "hit@10": 0.7777777777777778,
+        "mrr": 0.6059764309764311
+      },
+      "hybrid": {
+        "hit@1": 0.3333333333333333,
+        "hit@3": 0.6111111111111112,
+        "hit@5": 0.6111111111111112,
+        "hit@10": 0.7222222222222222,
+        "mrr": 0.47810044893378223
+      }
+    }
+  },
+  "ctx_at_6": 0.78125,
+  "latency": {
+    "dense": {
+      "median_ms": 32.74,
+      "p95_ms": 45.22,
+      "max_ms": 49.27
+    },
+    "lexical": {
+      "median_ms": 26.38,
+      "p95_ms": 56.6,
+      "max_ms": 69.35
+    }
+  },
+  "per_question": [
+    {
+      "id": "q01",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Which ordinance set up a city framework for studying and reporting on whether pollution and other environmental harms fall unequally on certain communities?",
+      "gold": [
+        "170712"
+      ],
+      "ms": {
+        "dense": 45.22,
+        "lexical": 35.09
+      },
+      "lexical": {
+        "rank": 4,
+        "top5": [
+          "220078",
+          "210935",
+          "240479",
+          "170712",
+          "161027"
+        ],
+        "n_docs": 15
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "170712",
+          "220078",
+          "250002",
+          "180785",
+          "240001"
+        ],
+        "n_docs": 14
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "170712",
+          "220078",
+          "210935",
+          "240479",
+          "161027"
+        ],
+        "n_docs": 26
+      }
+    },
+    {
+      "id": "q02",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Is there a law that bars police officers from masking their faces and requires them to show a badge?",
+      "gold": [
+        "260060"
+      ],
+      "ms": {
+        "dense": 36.18,
+        "lexical": 16.61
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "200623",
+          "160171",
+          "250615",
+          "260611",
+          "140145-A"
+        ],
+        "n_docs": 16
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "260060",
+          "230510",
+          "200022",
+          "200267",
+          "230062"
+        ],
+        "n_docs": 9
+      },
+      "hybrid": {
+        "rank": 2,
+        "top5": [
+          "230499",
+          "260060",
+          "200623",
+          "160171",
+          "250615"
+        ],
+        "n_docs": 23
+      }
+    },
+    {
+      "id": "q03",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "What ordinance first regulated app-based meal delivery companies and required them to disclose charges to customers?",
+      "gold": [
+        "200344"
+      ],
+      "ms": {
+        "dense": 28.78,
+        "lexical": 33.29
+      },
+      "lexical": {
+        "rank": 2,
+        "top5": [
+          "260526",
+          "200344",
+          "210443",
+          "260525",
+          "260428"
+        ],
+        "n_docs": 11
+      },
+      "dense": {
+        "rank": 2,
+        "top5": [
+          "260526",
+          "200344",
+          "230152",
+          "180943",
+          "250888-A"
+        ],
+        "n_docs": 11
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "200344",
+          "260526",
+          "210443",
+          "230152",
+          "260525"
+        ],
+        "n_docs": 17
+      }
+    },
+    {
+      "id": "q04",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Which bill made drugstores keep overdose-reversal medication in stock and post a notice telling customers about it?",
+      "gold": [
+        "180695"
+      ],
+      "ms": {
+        "dense": 28.96,
+        "lexical": 56.6
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "180295-AAA",
+          "150264",
+          "180649-A",
+          "160543",
+          "160047"
+        ],
+        "n_docs": 18
+      },
+      "dense": {
+        "rank": 5,
+        "top5": [
+          "190003",
+          "190715",
+          "230569",
+          "230675",
+          "180695"
+        ],
+        "n_docs": 15
+      },
+      "hybrid": {
+        "rank": 9,
+        "top5": [
+          "190003",
+          "180295-AAA",
+          "190715",
+          "150264",
+          "180649-A"
+        ],
+        "n_docs": 32
+      }
+    },
+    {
+      "id": "q05",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which bill authorized a bike lane on North 22nd Street between Spring Garden Street and Green Street?",
+      "gold": [
+        "250005"
+      ],
+      "ms": {
+        "dense": 35.58,
+        "lexical": 42.95
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "171145",
+          "171131",
+          "240282",
+          "180688",
+          "230098"
+        ],
+        "n_docs": 16
+      },
+      "dense": {
+        "rank": 2,
+        "top5": [
+          "210502",
+          "250005",
+          "190063",
+          "200199",
+          "120532"
+        ],
+        "n_docs": 17
+      },
+      "hybrid": {
+        "rank": 5,
+        "top5": [
+          "190063",
+          "210502",
+          "171145",
+          "171131",
+          "250005"
+        ],
+        "n_docs": 32
+      }
+    },
+    {
+      "id": "q06",
+      "tags": [
+        "exact"
+      ],
+      "query": "What legislation allowed an outdoor sidewalk cafe at 4615 Woodland Avenue?",
+      "gold": [
+        "120325",
+        "120375"
+      ],
+      "ms": {
+        "dense": 31.57,
+        "lexical": 19.54
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "140632",
+          "150439-A",
+          "240136",
+          "240469",
+          "210777"
+        ],
+        "n_docs": 11
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "120375",
+          "120325",
+          "260461",
+          "250835",
+          "150702"
+        ],
+        "n_docs": 20
+      },
+      "hybrid": {
+        "rank": 3,
+        "top5": [
+          "150439-A",
+          "140632",
+          "120375",
+          "120325",
+          "260461"
+        ],
+        "n_docs": 29
+      }
+    },
+    {
+      "id": "q07",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Did Council use its option under state law to keep mini-casinos out of the city?",
+      "gold": [
+        "171090"
+      ],
+      "ms": {
+        "dense": 28.92,
+        "lexical": 6.45
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "161013",
+          "140743",
+          "130224",
+          "210007",
+          "190616"
+        ],
+        "n_docs": 17
+      },
+      "dense": {
+        "rank": 3,
+        "top5": [
+          "220109",
+          "171089",
+          "171090",
+          "150766",
+          "210913"
+        ],
+        "n_docs": 17
+      },
+      "hybrid": {
+        "rank": 8,
+        "top5": [
+          "220109",
+          "161013",
+          "171089",
+          "140743",
+          "130224"
+        ],
+        "n_docs": 34
+      }
+    },
+    {
+      "id": "q08",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "What ordinance changed how many members the zoning appeals board needs present to hold a hearing or take action?",
+      "gold": [
+        "240466",
+        "240463"
+      ],
+      "ms": {
+        "dense": 36.08,
+        "lexical": 47.65
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "240970",
+          "260203",
+          "161003-A",
+          "150811",
+          "250293"
+        ],
+        "n_docs": 17
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "240463",
+          "200082",
+          "250293",
+          "240466",
+          "240656"
+        ],
+        "n_docs": 16
+      },
+      "hybrid": {
+        "rank": 3,
+        "top5": [
+          "250293",
+          "240970",
+          "240463",
+          "260203",
+          "200082"
+        ],
+        "n_docs": 32
+      }
+    },
+    {
+      "id": "q09",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which bill proposed banning truck parking on Gilbert Street between East Sedgwick Street and East Mount Pleasant Avenue?",
+      "gold": [
+        "130904"
+      ],
+      "ms": {
+        "dense": 30.66,
+        "lexical": 14.45
+      },
+      "lexical": {
+        "rank": 1,
+        "top5": [
+          "130904",
+          "240773",
+          "250422",
+          "240807",
+          "210394"
+        ],
+        "n_docs": 15
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "130904",
+          "130690",
+          "130581",
+          "120853",
+          "120852"
+        ],
+        "n_docs": 20
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "130904",
+          "130581",
+          "130689",
+          "240773",
+          "130690"
+        ],
+        "n_docs": 32
+      }
+    },
+    {
+      "id": "q10",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which resolution appointed Michelle Enix-Kenney, and to what body?",
+      "gold": [
+        "250252"
+      ],
+      "ms": {
+        "dense": 35.32,
+        "lexical": 22.09
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "140643",
+          "200369",
+          "220369",
+          "160060",
+          "140735"
+        ],
+        "n_docs": 15
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "250252",
+          "140797",
+          "210189",
+          "130595",
+          "200138"
+        ],
+        "n_docs": 20
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "250252",
+          "140643",
+          "200369",
+          "140797",
+          "220369"
+        ],
+        "n_docs": 35
+      }
+    },
+    {
+      "id": "q11",
+      "tags": [
+        "exact"
+      ],
+      "query": "Did a Council committee schedule hearings about the abrupt shutdown of UArts and what it means for students and staff?",
+      "gold": [
+        "240601"
+      ],
+      "ms": {
+        "dense": 28.4,
+        "lexical": 33.08
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "171053",
+          "220573",
+          "130459",
+          "240966",
+          "230453"
+        ],
+        "n_docs": 16
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "240601",
+          "130608",
+          "240105",
+          "250016",
+          "230704"
+        ],
+        "n_docs": 18
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "240601",
+          "171053",
+          "220573",
+          "130608",
+          "130459"
+        ],
+        "n_docs": 34
+      }
+    },
+    {
+      "id": "q12",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which resolution called for a hearing on the Revive I-95 plan?",
+      "gold": [
+        "190796"
+      ],
+      "ms": {
+        "dense": 31.76,
+        "lexical": 12.1
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "180295-AAA",
+          "190184",
+          "150264",
+          "240613-AA",
+          "230640"
+        ],
+        "n_docs": 15
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "190796",
+          "160796",
+          "260044",
+          "150466-A",
+          "210717"
+        ],
+        "n_docs": 19
+      },
+      "hybrid": {
+        "rank": 2,
+        "top5": [
+          "260044",
+          "190796",
+          "180295-AAA",
+          "190184",
+          "160796"
+        ],
+        "n_docs": 32
+      }
+    },
+    {
+      "id": "q13",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Was there a proposal to regulate how car repair garages park customer vehicles in the city?",
+      "gold": [
+        "210639"
+      ],
+      "ms": {
+        "dense": 32.5,
+        "lexical": 11.3
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "120656-AA",
+          "150168",
+          "210075",
+          "170672",
+          "120431"
+        ],
+        "n_docs": 16
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "210639",
+          "210672",
+          "200025",
+          "251103",
+          "250695"
+        ],
+        "n_docs": 16
+      },
+      "hybrid": {
+        "rank": 2,
+        "top5": [
+          "210672",
+          "210639",
+          "120656-AA",
+          "150168",
+          "210075"
+        ],
+        "n_docs": 31
+      }
+    },
+    {
+      "id": "q14",
+      "tags": [
+        "exact"
+      ],
+      "query": "What bill authorized a contract for hosting and managed services for the OnePhilly payroll and HR system?",
+      "gold": [
+        "220521"
+      ],
+      "ms": {
+        "dense": 30.77,
+        "lexical": 25.45
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "200628",
+          "200203",
+          "210321",
+          "200286",
+          "180163-A"
+        ],
+        "n_docs": 15
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "220521",
+          "220559",
+          "190818",
+          "210203",
+          "230746"
+        ],
+        "n_docs": 18
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "220521",
+          "200628",
+          "220559",
+          "200203",
+          "210321"
+        ],
+        "n_docs": 33
+      }
+    },
+    {
+      "id": "q15",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which ordinance changed the definition of net income for the school income tax with respect to S corporation distributions?",
+      "gold": [
+        "140884"
+      ],
+      "ms": {
+        "dense": 32.58,
+        "lexical": 20.89
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "220660",
+          "250915",
+          "120174",
+          "210706",
+          "210683"
+        ],
+        "n_docs": 18
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "140884",
+          "140828",
+          "120855",
+          "160027",
+          "130696"
+        ],
+        "n_docs": 18
+      },
+      "hybrid": {
+        "rank": 3,
+        "top5": [
+          "190160",
+          "220660",
+          "140884",
+          "250915",
+          "140828"
+        ],
+        "n_docs": 34
+      }
+    },
+    {
+      "id": "q16",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Which ordinance split the affordable housing fund into separate accounts depending on whether money came from deed recording fees or other sources?",
+      "gold": [
+        "180739"
+      ],
+      "ms": {
+        "dense": 35.08,
+        "lexical": 69.35
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "120823-AA",
+          "220287",
+          "260640",
+          "150645",
+          "140443"
+        ],
+        "n_docs": 12
+      },
+      "dense": {
+        "rank": 11,
+        "top5": [
+          "240068",
+          "140443",
+          "220287",
+          "130805",
+          "210524"
+        ],
+        "n_docs": 15
+      },
+      "hybrid": {
+        "rank": 15,
+        "top5": [
+          "140443",
+          "220287",
+          "130805",
+          "240068",
+          "120823-AA"
+        ],
+        "n_docs": 24
+      }
+    },
+    {
+      "id": "q17",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Was there a bill requiring contractors to recycle the waste left over from building and tearing down structures?",
+      "gold": [
+        "130058"
+      ],
+      "ms": {
+        "dense": 34.5,
+        "lexical": 15.92
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "250768",
+          "180648",
+          "190114",
+          "181012",
+          "150275"
+        ],
+        "n_docs": 14
+      },
+      "dense": {
+        "rank": 2,
+        "top5": [
+          "250768",
+          "130058",
+          "150275",
+          "150748",
+          "150761"
+        ],
+        "n_docs": 9
+      },
+      "hybrid": {
+        "rank": 3,
+        "top5": [
+          "250768",
+          "180648",
+          "130058",
+          "150275",
+          "190114"
+        ],
+        "n_docs": 19
+      }
+    },
+    {
+      "id": "q18",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which bills revised the hospital assessment and let the health department sign an intergovernmental agreement with the state Department of Human Services?",
+      "gold": [
+        "190440",
+        "240467"
+      ],
+      "ms": {
+        "dense": 38.32,
+        "lexical": 41.61
+      },
+      "lexical": {
+        "rank": 2,
+        "top5": [
+          "120430-A",
+          "240467",
+          "220517-AA",
+          "200094",
+          "190830-A"
+        ],
+        "n_docs": 8
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "190440",
+          "240489",
+          "240467",
+          "220529",
+          "190353"
+        ],
+        "n_docs": 10
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "190440",
+          "120430-A",
+          "240489",
+          "240467",
+          "220529"
+        ],
+        "n_docs": 17
+      }
+    },
+    {
+      "id": "q19",
+      "tags": [
+        "exact"
+      ],
+      "query": "What honorary name was given to the stretch of Firth Street near Sydenham Street?",
+      "gold": [
+        "250548"
+      ],
+      "ms": {
+        "dense": 27.48,
+        "lexical": 21.11
+      },
+      "lexical": {
+        "rank": 15,
+        "top5": [
+          "240044",
+          "180773",
+          "160107",
+          "140499",
+          "240765"
+        ],
+        "n_docs": 19
+      },
+      "dense": {
+        "rank": 7,
+        "top5": [
+          "O2023-2237",
+          "O2023-2280",
+          "160519",
+          "230215",
+          "190312"
+        ],
+        "n_docs": 19
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "250548",
+          "O2023-2237",
+          "240044",
+          "O2023-2280",
+          "180773"
+        ],
+        "n_docs": 37
+      }
+    },
+    {
+      "id": "q20",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which resolution put Daniel Connor on a special services district board?",
+      "gold": [
+        "160488"
+      ],
+      "ms": {
+        "dense": 33.48,
+        "lexical": 8.77
+      },
+      "lexical": {
+        "rank": 8,
+        "top5": [
+          "150472",
+          "130685",
+          "130614",
+          "130042",
+          "240001"
+        ],
+        "n_docs": 10
+      },
+      "dense": {
+        "rank": 2,
+        "top5": [
+          "160593",
+          "160488",
+          "220030",
+          "170136",
+          "160353"
+        ],
+        "n_docs": 20
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "160488",
+          "160593",
+          "150472",
+          "220030",
+          "170136"
+        ],
+        "n_docs": 29
+      }
+    },
+    {
+      "id": "q21",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Which resolution mourned the Temple University police officer killed on duty in February 2023?",
+      "gold": [
+        "230140",
+        "230224"
+      ],
+      "ms": {
+        "dense": 31.13,
+        "lexical": 36.24
+      },
+      "lexical": {
+        "rank": 2,
+        "top5": [
+          "230458",
+          "230140",
+          "140956",
+          "140029",
+          "240712"
+        ],
+        "n_docs": 15
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "230140",
+          "230224",
+          "230658",
+          "200504",
+          "200445"
+        ],
+        "n_docs": 15
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "230140",
+          "230224",
+          "230458",
+          "200445",
+          "140956"
+        ],
+        "n_docs": 25
+      }
+    },
+    {
+      "id": "q22",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Which resolution remembered the Temple professor who took part in the 1971 break-in that exposed FBI spying on ordinary citizens?",
+      "gold": [
+        "180631"
+      ],
+      "ms": {
+        "dense": 27.29,
+        "lexical": 36.18
+      },
+      "lexical": {
+        "rank": 6,
+        "top5": [
+          "220510",
+          "260510",
+          "230658",
+          "210508-A",
+          "200299"
+        ],
+        "n_docs": 17
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "180631",
+          "230140",
+          "250120",
+          "120239",
+          "230224"
+        ],
+        "n_docs": 11
+      },
+      "hybrid": {
+        "rank": 2,
+        "top5": [
+          "230658",
+          "180631",
+          "200445",
+          "220510",
+          "260510"
+        ],
+        "n_docs": 25
+      }
+    },
+    {
+      "id": "q23",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Which resolution set up a special Council committee to look at children being removed from their families by the child welfare system?",
+      "gold": [
+        "190798",
+        "190346-A",
+        "190779",
+        "250361"
+      ],
+      "ms": {
+        "dense": 36.76,
+        "lexical": 39.59
+      },
+      "lexical": {
+        "rank": 1,
+        "top5": [
+          "190798",
+          "130957",
+          "250080",
+          "220402",
+          "200203"
+        ],
+        "n_docs": 18
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "190779",
+          "190346-A",
+          "250556",
+          "210914",
+          "250361"
+        ],
+        "n_docs": 11
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "190798",
+          "220402",
+          "250361",
+          "190779",
+          "190346-A"
+        ],
+        "n_docs": 24
+      }
+    },
+    {
+      "id": "q24",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Did Council authorize hearings into racial bias in real estate development?",
+      "gold": [
+        "220094"
+      ],
+      "ms": {
+        "dense": 32.91,
+        "lexical": 18.23
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "180914",
+          "190135",
+          "130163",
+          "160810",
+          "240059"
+        ],
+        "n_docs": 14
+      },
+      "dense": {
+        "rank": 12,
+        "top5": [
+          "210208",
+          "130735",
+          "210395",
+          "260101",
+          "130055"
+        ],
+        "n_docs": 15
+      },
+      "hybrid": {
+        "rank": 22,
+        "top5": [
+          "210208",
+          "180914",
+          "130735",
+          "210395",
+          "190135"
+        ],
+        "n_docs": 29
+      }
+    },
+    {
+      "id": "q25",
+      "tags": [
+        "exact"
+      ],
+      "query": "What bill dealt with DROP eligibility for newly hired city employees?",
+      "gold": [
+        "180821"
+      ],
+      "ms": {
+        "dense": 34.49,
+        "lexical": 15.06
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "210137",
+          "200011",
+          "200563",
+          "150720",
+          "230746"
+        ],
+        "n_docs": 16
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "180821",
+          "130744-A",
+          "240088",
+          "220813",
+          "150720"
+        ],
+        "n_docs": 16
+      },
+      "hybrid": {
+        "rank": 4,
+        "top5": [
+          "240088",
+          "170022",
+          "210137",
+          "180821",
+          "200011"
+        ],
+        "n_docs": 28
+      }
+    },
+    {
+      "id": "q26",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Which ordinance required the Finance Director's yearly report on minority and women contractor participation to include more information?",
+      "gold": [
+        "120616"
+      ],
+      "ms": {
+        "dense": 34.84,
+        "lexical": 49.15
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "220457",
+          "220359",
+          "190090",
+          "230746",
+          "220654-A"
+        ],
+        "n_docs": 15
+      },
+      "dense": {
+        "rank": null,
+        "top5": [
+          "200590-A",
+          "230435",
+          "250324",
+          "200589-A",
+          "200556"
+        ],
+        "n_docs": 16
+      },
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "220457",
+          "200590-A",
+          "230435",
+          "220359",
+          "190090"
+        ],
+        "n_docs": 30
+      }
+    },
+    {
+      "id": "q27",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which bill allowed sidewalk cafe encroachments near 400 E Girard Ave?",
+      "gold": [
+        "250842"
+      ],
+      "ms": {
+        "dense": 29.05,
+        "lexical": 37.68
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "220957",
+          "220940",
+          "230098",
+          "230080",
+          "240612"
+        ],
+        "n_docs": 5
+      },
+      "dense": {
+        "rank": 2,
+        "top5": [
+          "190161",
+          "250842",
+          "130300",
+          "250576",
+          "250918"
+        ],
+        "n_docs": 19
+      },
+      "hybrid": {
+        "rank": 3,
+        "top5": [
+          "220957",
+          "190161",
+          "250842",
+          "220940",
+          "130300"
+        ],
+        "n_docs": 24
+      }
+    },
+    {
+      "id": "q28",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "What bill made it a separate offense to be a repeat property owner who keeps ignoring housing maintenance violations?",
+      "gold": [
+        "160365-A"
+      ],
+      "ms": {
+        "dense": 31.33,
+        "lexical": 33.94
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "210503",
+          "200593",
+          "180078",
+          "210777",
+          "251022-A"
+        ],
+        "n_docs": 18
+      },
+      "dense": {
+        "rank": 5,
+        "top5": [
+          "250330-AA",
+          "140780",
+          "260565",
+          "180936-A",
+          "160365-A"
+        ],
+        "n_docs": 18
+      },
+      "hybrid": {
+        "rank": 11,
+        "top5": [
+          "230271",
+          "250330-AA",
+          "210503",
+          "200593",
+          "140780"
+        ],
+        "n_docs": 34
+      }
+    },
+    {
+      "id": "q29",
+      "tags": [
+        "exact"
+      ],
+      "query": "Which resolution urged the State Senate to pass House Bill 1130?",
+      "gold": [
+        "240308"
+      ],
+      "ms": {
+        "dense": 49.27,
+        "lexical": 2.79
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "180670",
+          "250294",
+          "180024",
+          "180775",
+          "170699"
+        ],
+        "n_docs": 14
+      },
+      "dense": {
+        "rank": 2,
+        "top5": [
+          "220787",
+          "240308",
+          "240629",
+          "210935",
+          "210011"
+        ],
+        "n_docs": 20
+      },
+      "hybrid": {
+        "rank": 3,
+        "top5": [
+          "220787",
+          "180670",
+          "240308",
+          "250294",
+          "240629"
+        ],
+        "n_docs": 33
+      }
+    },
+    {
+      "id": "q30",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Did Council ask Harrisburg to give full property tax relief to disabled veterans no matter when their disability happened?",
+      "gold": [
+        "150831"
+      ],
+      "ms": {
+        "dense": 38.51,
+        "lexical": 22.99
+      },
+      "lexical": {
+        "rank": 1,
+        "top5": [
+          "150831",
+          "190629",
+          "240640",
+          "190096-A",
+          "140309"
+        ],
+        "n_docs": 16
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "150831",
+          "140177",
+          "130791",
+          "150631",
+          "140794"
+        ],
+        "n_docs": 15
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "150831",
+          "190629",
+          "240640",
+          "190096-A",
+          "140177"
+        ],
+        "n_docs": 30
+      }
+    },
+    {
+      "id": "q31",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Did a Council committee hold hearings on the recommendations from the group that studied the local music business?",
+      "gold": [
+        "190686",
+        "200175"
+      ],
+      "ms": {
+        "dense": 35.94,
+        "lexical": 40.44
+      },
+      "lexical": {
+        "rank": null,
+        "top5": [
+          "150834",
+          "150638",
+          "140557",
+          "221042",
+          "160590"
+        ],
+        "n_docs": 13
+      },
+      "dense": {
+        "rank": null,
+        "top5": [
+          "150034",
+          "120260",
+          "240438",
+          "250089",
+          "140958"
+        ],
+        "n_docs": 20
+      },
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "150834",
+          "150034",
+          "150638",
+          "120260",
+          "240438"
+        ],
+        "n_docs": 33
+      }
+    },
+    {
+      "id": "q32",
+      "tags": [
+        "paraphrase"
+      ],
+      "query": "Is there a day set aside to honor the workers who build and repair electric power lines?",
+      "gold": [
+        "260321"
+      ],
+      "ms": {
+        "dense": 32.57,
+        "lexical": 27.32
+      },
+      "lexical": {
+        "rank": 10,
+        "top5": [
+          "260517",
+          "230007",
+          "180667",
+          "161003-A",
+          "260526"
+        ],
+        "n_docs": 18
+      },
+      "dense": {
+        "rank": 1,
+        "top5": [
+          "260321",
+          "171053",
+          "250260",
+          "181026",
+          "190075"
+        ],
+        "n_docs": 17
+      },
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "260321",
+          "260517",
+          "230007",
+          "180667",
+          "171053"
+        ],
+        "n_docs": 34
+      }
+    }
+  ],
+  "python": "3.13.12",
+  "llm": {
+    "provider": "ollama",
+    "model": "llama3.1:8b"
+  },
+  "out_of_scope": [
+    {
+      "id": "o1",
+      "refused": true,
+      "cited": [],
+      "gold_cited": false,
+      "answer": "I can't ground this in the retrieved Philadelphia legislation.",
+      "seconds": 4.7
+    },
+    {
+      "id": "o2",
+      "refused": true,
+      "cited": [],
+      "gold_cited": false,
+      "answer": "I can't ground this in the retrieved Philadelphia legislation.",
+      "seconds": 6.4
+    },
+    {
+      "id": "o3",
+      "refused": true,
+      "cited": [],
+      "gold_cited": false,
+      "answer": "I can't ground this in the retrieved Philadelphia legislation.",
+      "seconds": 5.6
+    },
+    {
+      "id": "o4",
+      "refused": true,
+      "cited": [],
+      "gold_cited": false,
+      "answer": "I can't ground this in the retrieved Philadelphia legislation.",
+      "seconds": 8.0
+    },
+    {
+      "id": "o5",
+      "refused": true,
+      "cited": [],
+      "gold_cited": false,
+      "answer": "I can't ground this in the retrieved Philadelphia legislation.",
+      "seconds": 4.9
+    }
+  ],
+  "gold_answers": [
+    {
+      "id": "q01",
+      "refused": false,
+      "cited": [
+        "170712",
+        "220078"
+      ],
+      "gold_cited": true,
+      "answer": "[Bill 170712] established standards for studying and reporting on environmental justice, under certain terms and conditions, by adding a new Chapter 21-3000 to Title 21 of The Philadelphia Code. This chapter requires the creation of an environmental justice portal that provides access to resources related to environmental justice concerns.\n\nAdditionally, [Bill 220078] amends Chapter 21-3000 to further provide for certain powers and duties of the Environmental Justice Advisory Committee, which is responsible for preparing and submitting a report on environmental justice concerns, including recommendations regarding criteria for identifying locations with disproportionate environmental effects.",
+      "seconds": 7.3
+    },
+    {
+      "id": "q02",
+      "refused": false,
+      "cited": [
+        "260060"
+      ],
+      "gold_cited": true,
+      "answer": "Yes, there is a law that bars police officers from masking their faces and requires them to show a badge. According to Bill 260060, it is prohibited for law enforcement officers to conceal their identity or fail to identify themselves to a subject of arrest [Bill 260060]. Additionally, the bill requires officers to visibly display their badge and other official identifying information [Bill 260060].\n\nThe exceptions listed in Bill 260060 do not apply to general police duties, but rather to specific situations such as wearing medical-grade masks or respirators, religious purposes, or protective equipment for Special Weapons and Tactics teams [Bill 260060].",
+      "seconds": 8.1
+    },
+    {
+      "id": "q03",
+      "refused": false,
+      "cited": [
+        "200344"
+      ],
+      "gold_cited": true,
+      "answer": "[Bill 200344] first regulated app-based meal delivery companies and required them to disclose charges to customers by amending Title 9 of The Philadelphia Code to create a new Chapter 9-5000, entitled \u201cFood Delivery Services,\u201d which includes requirements for disclosure to consumers in \u00a7 9-5004. Fees During Public Health Emergencies and \u00a7 9-5003. Commission Disclosure Requirement.",
+      "seconds": 7.4
+    },
+    {
+      "id": "q04",
+      "refused": false,
+      "cited": [
+        "190003"
+      ],
+      "gold_cited": false,
+      "answer": "[Bill 190003] made drugstores keep overdose-reversal medication in stock and post a notice telling customers about it. According to Section 9-637(2) of The Philadelphia Code, retail pharmacies shall maintain a pharmaceutical stock sufficient to fill at least two (2) requests for Opioid Antidotes, and the notice shall be posted as specified in subsection (a).",
+      "seconds": 6.6
+    },
+    {
+      "id": "q05",
+      "refused": false,
+      "cited": [
+        "250005"
+      ],
+      "gold_cited": true,
+      "answer": "[Bill 250005] authorized a bike lane on North 22nd Street between Spring Garden Street and Green Street.",
+      "seconds": 6.7
+    },
+    {
+      "id": "q06",
+      "refused": false,
+      "cited": [
+        "120325",
+        "120375"
+      ],
+      "gold_cited": true,
+      "answer": "According to Bill 120325, permission was granted to Whispering Leaves Herb & Sip Shop, LLC (\"Owner\") to construct, own and maintain an open-air sidewalk caf\u00e9 at 4615 Woodland Avenue (\"Property\"), under certain terms and conditions [Bill 120325]. Additionally, a bill authorizing the same was transmitted by Bill 120375, which was placed on file [Bill 120375].",
+      "seconds": 6.3
+    },
+    {
+      "id": "q07",
+      "refused": false,
+      "cited": [
+        "171089",
+        "220109"
+      ],
+      "gold_cited": false,
+      "answer": "According to Bill 171089, Council exercised its option under state law (Act 42 of 2017) to prohibit the placement of Video Gaming Terminals within Philadelphia [Bill 171089]. This suggests that Council used its authority to keep mini-casinos out of the city.\n\nAdditionally, Bill 220109 indicates that Mayor Kenney returned a bill (210923) without his signature, which would have prohibited casino-style and skill games that accept cash payment for the chance of a cash reward [Bill 220109]. However, this does not directly address Council's use of its option under state law to keep mini-casinos out.\n\nTherefore, based on the provided bills, it appears that Council did use its option under state law to keep mini-casinos out of the city.",
+      "seconds": 8.3
+    },
+    {
+      "id": "q08",
+      "refused": false,
+      "cited": [
+        "240463",
+        "200082"
+      ],
+      "gold_cited": true,
+      "answer": "According to [Bill 240463], an ordinance was transmitted to amend Section 14-303(14) of The Philadelphia Code, which deals with Public Hearings of the Zoning Board of Adjustment, to change the number of board members required for a quorum or for action taken at a Zoning Board of Adjustment hearing. However, this bill is only a communication and has not been enacted.\n\nThe actual change was made by [Bill 200082], which amended Section 14-303 of The Philadelphia Code, providing that three members of the Zoning Board shall constitute a quorum for any public hearing required under this Zoning Code, and no action shall be taken unless at least three members of the Board concur.",
+      "seconds": 8.8
+    },
+    {
+      "id": "q09",
+      "refused": false,
+      "cited": [
+        "130904"
+      ],
+      "gold_cited": true,
+      "answer": "[Bill 130904] proposed banning truck parking on Gilbert Street between East Sedgwick Street and East Mount Pleasant Avenue. The bill establishes a no truck parking regulation on Gilbert Street, between East Sedgwick Street and East Mount Pleasant Avenue, both sides. [Bill 130904], SECTION 1.",
+      "seconds": 8.1
+    },
+    {
+      "id": "q10",
+      "refused": false,
+      "cited": [
+        "250252"
+      ],
+      "gold_cited": true,
+      "answer": "[Bill 250252] appointed Michelle Enix-Kenney to the Citizen\u2019s Police Oversight Commission.",
+      "seconds": 3.7
+    },
+    {
+      "id": "q11",
+      "refused": false,
+      "cited": [
+        "240601"
+      ],
+      "gold_cited": true,
+      "answer": "Yes, a Council committee scheduled hearings about the abrupt shutdown of UArts and what it means for students and staff. According to [Bill 240601], the Committee on Education was authorized to hold hearings to examine the sudden closing of the University of the Arts (UArts) and its impact on the current student body, staff, and higher education system in Philadelphia.",
+      "seconds": 6.7
+    },
+    {
+      "id": "q12",
+      "refused": false,
+      "cited": [
+        "190796",
+        "260044"
+      ],
+      "gold_cited": true,
+      "answer": "Two resolutions called for a hearing on the Revive I-95 plan: Resolution No. 190796 [Bill 190796] and Resolution No. 260044 [Bill 260044].",
+      "seconds": 5.9
+    },
+    {
+      "id": "q13",
+      "refused": false,
+      "cited": [
+        "210639"
+      ],
+      "gold_cited": true,
+      "answer": "Yes, there was a proposal to regulate how car repair garages park customer vehicles in the city. Bill 210639 proposes creating a new Chapter 9-5600, entitled \"Automotive Repair & Care Shop Parking,\" to regulate the parking operations of Automobile Repair & Care Shops within the City of Philadelphia [Bill 210639].",
+      "seconds": 7.4
+    },
+    {
+      "id": "q14",
+      "refused": false,
+      "cited": [
+        "220521",
+        "220559"
+      ],
+      "gold_cited": true,
+      "answer": "[Bill 220521] authorized a contract for hosting and managed services for the OnePhilly HR, Benefits, Payroll, Time and Attendance system.\n\nAdditionally, [Bill 220559], which is a communication transmitting an ordinance identical to [Bill 220521], also authorizes this contract.",
+      "seconds": 5.7
+    },
+    {
+      "id": "q15",
+      "refused": false,
+      "cited": [
+        "140884"
+      ],
+      "gold_cited": true,
+      "answer": "The ordinance that changed the definition of net income for the school income tax with respect to S corporation distributions is Bill 140884 [Bill 140884], which was enacted and took effect for Tax Year 2015 [Bill 140884].",
+      "seconds": 6.7
+    },
+    {
+      "id": "q16",
+      "refused": false,
+      "cited": [
+        "240068"
+      ],
+      "gold_cited": false,
+      "answer": "[Bill 240068] proposes an amendment to the Philadelphia Home Rule Charter further providing for mandatory annual appropriations for the Housing Trust Fund, which includes a provision for separate accounts depending on the source of funding. Specifically, it states that an amount equal to at least one half of one percent (0.5%) of the City's total General Fund appropriations in such ordinance, plus an amount equal to total receipts by the City in the preceding calendar year of payments made in lieu of providing affordable housing for any purpose under the Zoning Code, shall be appropriated for expenditure out of the Housing Trust Fund as established pursuant to the Act of July 14, 2005, P.L. 280, No. 49, 53 Pa. C.S. \u00a7 6001, et seq. and Chapter 21-1600 of The Philadelphia Code (\u201cHousing Trust Fund\u201d), for expenditure for the same general purposes as provided for under such laws. Such appropriation shall be in addition to any appropriation the source of funding of which is the receipt of recording fees authorized for expenditure out of the Housing Trust Fund, which are to be placed in separate accounts depending on whether money came from deed recording fees or other sources [Bill 240068].",
+      "seconds": 9.9
+    },
+    {
+      "id": "q17",
+      "refused": false,
+      "cited": [
+        "130058",
+        "180648"
+      ],
+      "gold_cited": true,
+      "answer": "Yes, there was a bill requiring contractors to recycle the waste left over from building and tearing down structures. According to Section 10-718 of The Philadelphia Code, as amended by [Bill 130058], any project subject to this section shall be required to recycle or reuse construction or demolition debris produced on site as part of construction or demolition activities.\n\nAdditionally, [Bill 180648] defines a \"waste tire hauler\" and requires the recycling of waste tires, which is related to construction and demolition debris.",
+      "seconds": 6.9
+    },
+    {
+      "id": "q18",
+      "refused": false,
+      "cited": [
+        "190440",
+        "240467",
+        "240489"
+      ],
+      "gold_cited": true,
+      "answer": "Bills 190440 and 240467 revised the hospital assessment.\n\n[Bill 190440] authorizes the Department of Public Health to enter into an intergovernmental agreement with the Commonwealth, Department of Human Services, relating to such hospital assessments; all under certain terms and conditions.\n\n[Bill 240467] amends Chapter 19-3500 of The Philadelphia Code, entitled \u201cHospital Assessments,\u201d to revise provisions relating to hospital assessments; and authorizes the Department of Public Health to enter into an intergovernmental agreement with the Commonwealth, Department of Human Services, relating to such hospital assessments; all under certain terms and conditions.\n\nAdditionally, [Bill 240489] is a communication transmitting an ordinance that would have revised the hospital assessment, but it has been placed on file and not enacted.",
+      "seconds": 7.6
+    },
+    {
+      "id": "q19",
+      "refused": false,
+      "cited": [
+        "250548"
+      ],
+      "gold_cited": true,
+      "answer": "According to [Bill 250548], Firth Street between 15th Street and Sydenham Street was also named \"Earl Young Way.\" The status of this bill is ADOPTED.",
+      "seconds": 5.1
+    },
+    {
+      "id": "q20",
+      "refused": false,
+      "cited": [
+        "160488"
+      ],
+      "gold_cited": true,
+      "answer": "According to Bill 160488, Daniel Connor was appointed to the Board of Directors for the Germantown Special Services District [Bill 160488].\n\nAdditionally, Bill 160593 is a communication transmitting a resolution appointing Daniel Conner (note: \"Conner\" not \"Connor\") to the same board, which suggests that there may be another resolution that also put him on this board. However, since the bill number and name are different from Bill 160488, it's possible that Bill 160593 is referring to a different resolution or person.\n\nIt's worth noting that Bill 220030 is a communication transmitting a resolution appointing Brennan Tomasetti to the Old City Special Services District, which does not mention Daniel Connor.",
+      "seconds": 6.8
+    },
+    {
+      "id": "q21",
+      "refused": false,
+      "cited": [
+        "230140",
+        "230224"
+      ],
+      "gold_cited": true,
+      "answer": "According to [Bill 230140], it mourned the life of Temple University Police Officer Christopher David Fitzgerald who tragically fell in the line of duty on February 18, 2023.\n\nAdditionally, [Bill 230224] also honored his memory by naming a street after him, but [Bill 230140] specifically mourned his life.",
+      "seconds": 5.9
+    },
+    {
+      "id": "q22",
+      "refused": false,
+      "cited": [
+        "180631"
+      ],
+      "gold_cited": true,
+      "answer": "[Bill 180631] commemorated the life of Temple professor and civil liberties champion John Raines, who participated in the Freedom Rides in the 1960s, bravely seized and leaked FBI files revealing government surveillance of civilians in 1971.\n\nAdditionally, [Bill 180631] also mentioned that on March 8, 1971, a group including Bonnie Raines broke into the FBI field office in Media, PA, where John Raines waited for two hours as his wife and her accomplices collected essential documents.",
+      "seconds": 7.5
+    },
+    {
+      "id": "q23",
+      "refused": false,
+      "cited": [
+        "190798",
+        "250361"
+      ],
+      "gold_cited": true,
+      "answer": "According to [Bill 190798], a \"Special Committee on Child Separation In Philadelphia\" was established to review child separation in Philadelphia's child welfare system and develop recommendations.\n\nAdditionally, [Bill 250361] also authorizes the creation of a \"Special Committee on Child Separation in Philadelphia\" for the same purpose.\n\nBoth resolutions aim to ensure compliance with State Child Protective Services Law and protect children and due process rights of families.",
+      "seconds": 6.8
+    },
+    {
+      "id": "q24",
+      "refused": false,
+      "cited": [
+        "210208",
+        "130735"
+      ],
+      "gold_cited": false,
+      "answer": "Yes, according to [Bill 210208], Council authorized hearings examining the race gap in home appraisals and its impact on homeownership and wealth accumulation in Philadelphia.\n\nAdditionally, [Bill 130735] also calls for joint hearings by the Committee on Public Safety and the Committee on Housing, Neighborhood Development and the Homeless to explore methods of detecting and mitigating subtle forms of discrimination that create barriers to minority renters and homebuyers in Philadelphia, which includes racial bias in real estate development.\n\nBoth bills are enacted as law since their status is ADOPTED.",
+      "seconds": 7.2
+    },
+    {
+      "id": "q25",
+      "refused": false,
+      "cited": [
+        "180821"
+      ],
+      "gold_cited": true,
+      "answer": "[Bill 180821] deals with DROP eligibility for newly hired city employees. According to Section (.1) and (.2), no employee first hired or appointed on or after a certain date shall be eligible to participate in the DROP, with different dates applying to non-union and union-represented employees.",
+      "seconds": 6.1
+    },
+    {
+      "id": "q26",
+      "refused": false,
+      "cited": [
+        "230435",
+        "200590-A"
+      ],
+      "gold_cited": false,
+      "answer": "[Bill 230435] modified the contractor reporting obligations related to women and minorities serving as board members and executive staff, which implies that it required more information in the Finance Director's yearly report on minority and women contractor participation.\n\nAdditionally, [Bill 200590-A] added disclosure requirements related to prior contracting experience and demographic characteristics of employees, other sources of labor, and board members of contractors and subcontractors for City contracts. This also suggests that the Finance Director's yearly report was required to include more information about minority and women contractor participation.\n\nTherefore, it can be inferred that [Bill 230435] and [Bill 200590-A] together required the Finance Director's yearly report on minority and women contractor participation to include more information.",
+      "seconds": 9.7
+    },
+    {
+      "id": "q27",
+      "refused": false,
+      "cited": [
+        "250842",
+        "190161",
+        "130300"
+      ],
+      "gold_cited": true,
+      "answer": "[Bill 250842] and [Bill 190161] both allowed sidewalk cafe encroachments near 400 E Girard Ave. However, [Bill 250842] specifically mentions the vicinity of 400 E Girard Ave, while [Bill 190161] authorizes an open air sidewalk caf\u00e9 at 436 E. Girard Avenue.\n\nAdditionally, [Bill 130300] also allowed a sidewalk cafe encroachment near 541 E. Girard Avenue, which is close to the area mentioned in [Bill 250842].",
+      "seconds": 9.5
+    },
+    {
+      "id": "q28",
+      "refused": false,
+      "cited": [
+        "140780"
+      ],
+      "gold_cited": false,
+      "answer": "[Bill 140780] made it a separate offense to be a repeat property owner who keeps ignoring housing maintenance violations. According to Section (2) of Bill 140780, if a property owner is finally determined to have violated the provisions of this Section with respect to a property two or more times within any three year period, any subsequent violation of this Section with respect to such property shall result in the immediate revocation of all licenses and certificates issued for such property.",
+      "seconds": 7.1
+    },
+    {
+      "id": "q29",
+      "refused": false,
+      "cited": [
+        "240308"
+      ],
+      "gold_cited": true,
+      "answer": "[Bill 240308] urged the State Senate to pass House Bill 1130 to create the Safer Communities Grant Program.",
+      "seconds": 4.3
+    },
+    {
+      "id": "q30",
+      "refused": false,
+      "cited": [
+        "150831"
+      ],
+      "gold_cited": true,
+      "answer": "Yes, according to [Bill 150831], Council urged the Pennsylvania General Assembly to support H.B. 2224, which provides 100 percent property tax relief for all disabled veterans regardless of whether their disability was sustained during wartime or peacetime.",
+      "seconds": 6.2
+    },
+    {
+      "id": "q31",
+      "refused": true,
+      "cited": [],
+      "gold_cited": false,
+      "answer": "I can't ground this in the retrieved Philadelphia legislation.",
+      "seconds": 6.3
+    },
+    {
+      "id": "q32",
+      "refused": false,
+      "cited": [
+        "260321"
+      ],
+      "gold_cited": true,
+      "answer": "Yes, April 18, 2026, has been designated as Lineworker Appreciation Day in the City of Philadelphia [Bill 260321], and it recognizes and honors the dedication and resilience of lineworkers who build, maintain, and repair the infrastructure that powers our City [Bill 260321].",
+      "seconds": 6.6
+    }
+  ]
+}

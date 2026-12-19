@@ -96,8 +96,10 @@ Indexes: a **GIN** index on `civic_chunks.tsv` (lexical search) and an
    idempotently on `source_ref` (re-running refreshes in place).
 
 2. **Retrieve** (`retrieval.py`). Embed the question once. Run two retrievers
-   over `civic_chunks`: **dense** (pgvector cosine, `embedding <=> %s::vector`)
-   and **lexical** (`ts_rank` over `tsv` filtered by `plainto_tsquery`). Fuse
+   over `civic_chunks`: **dense** (pgvector cosine, `embedding <=> %s::vector`,
+   with `ivfflat.probes` set per transaction from `settings.ivfflat_probes`)
+   and **lexical** (the question's terms ORed into a tsquery, corpus-common
+   lexemes pruned by document frequency, ranked by `ts_rank_cd`). Fuse
    the two ranked lists with **Reciprocal Rank Fusion** (`k=60`), then hydrate
    the top-k fused chunk ids back to their parent documents (file_no + title).
 

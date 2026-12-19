@@ -8,19 +8,17 @@
 
 ## Current status
 
-- **Full suite: 809 tests collected** (re-counted 2026-12-19 with
-  `pytest --collect-only -q` on a clean install of `requirements.txt`). That run
-  gave 803 passed, 4 skipped, 2 failed, 1 warning. The 2 failures are
-  Hypothesis `FailedHealthCheck` errors (function-scoped `monkeypatch` fixture
-  inside `@given`) in `test_property_ingest_token_env_roundtrips` and
-  `test_property_civic_database_url_env_roundtrips` in
-  `test_civic_dbconfig.py`, not assertion failures.
-- The 4 skips are the **real-Postgres integration tests** (2 in
-  `test_civic_db.py`, 2 in `test_civic_dbconfig.py`) which `skipif` cleanly when
-  no civic Postgres is reachable, so CI stays green with no DB.
+- **Full suite: 850 tests collected** (re-counted 2026-12-19 with
+  `pytest --collect-only -q` on a clean install of `requirements.txt`). Against a
+  live pgvector Postgres (as CI runs it) all 850 pass; with no database reachable,
+  840 pass and 10 skip.
+- The 10 skips are the **real-Postgres integration tests** (2 in
+  `test_civic_db.py`, 2 in `test_civic_dbconfig.py`, 6 in
+  `test_civic_retrieval_db.py`) which `skipif` cleanly when no civic Postgres is
+  reachable.
 - The 1 warning is a Starlette `TestClient`/httpx deprecation notice from
   FastAPI — not ours, not actionable here.
-- **786 of the 809 tests are civic**; the original **23 tasks/auth/health tests
+- **827 of the 850 tests are civic**; the original **23 tasks/auth/health tests
   are untouched and still pass**. No production code in the tasks/auth/health
   slice was modified.
 - Everything in the default suite runs with **NO network, NO real LLM, NO real
@@ -144,18 +142,17 @@ TestClient), `mock_conn`.
 
 ## Full test inventory (per file)
 
-Totals below are **collected** counts. All pass except the two Hypothesis
-health-check failures in `test_civic_dbconfig.py` noted above. 786 civic tests across 24 files (counts re-collected 2026-12-19).
+Totals below are **collected** counts; all pass. 827 civic tests across 25 files (counts re-collected 2026-12-19).
 
 | File                            | Count | What it covers                                                                                       | Gate / technique                                     |
 |---------------------------------|-------|------------------------------------------------------------------------------------------------------|------------------------------------------------------|
 | `test_civic_answer.py`          | 111   | cite-or-refuse, verify, provider dispatch (ollama/anthropic), grounding, injection fence, `_call_ollama`/`_call_anthropic` parsing incl. null/whitespace content -> `""`, empty/whitespace-synthesis refusal, provider-casing robustness, duplicate + null-file_no cite-key determinism, citation-regex boundaries | pure; stubbed `_synthesize`/`retrieve`, patched `httpx` + fake `anthropic`. Hypothesis |
 | `test_civic_dbconfig.py`        | 145   | **Exhaustive consolidated db.py + config.py.** Pool lifecycle (`get_pool` lazy-singleton / `close_pool` idempotent-noop / recreate-after-close / `get_conn` borrow-return, reads live `settings`), full DDL contract (vector-width-drift guard, statement count, extension-before-tables), upsert column-binding surface (nullable pass-through, chunk order, None-embedding, `Json` adapter exact `.obj`, no-commit-txn-is-caller's), every config field default/env-override/type + empty-string-honored + free-text `llm_provider` + config→db conninfo tie-in, real-Postgres round-trip incl. shrinking-chunk no-orphan | `mock_conn` + patched `ConnectionPool`/`get_conn` + fresh `Settings()`; Hypothesis. **2 skipif Postgres** |
-| `test_civic_retrieval.py`       | 76    | RRF fusion (enumerated + Hypothesis) + `retrieve` orchestration + the SQL retrievers `_dense`/`_lexical`/`_fetch_chunks` mock-psycopg: asserts `%s::vector` cast, `embedding IS NOT NULL`, cosine `<=>` ASC, `plainto_tsquery`/`tsv @@ q`/`ts_rank DESC`, `ANY(%s)` array bind, row→record mapping (all-null doc fields) | pure + patched retrievers + `MagicMock` cursor; Hypothesis |
+| `test_civic_retrieval.py`       | 105   | RRF fusion (enumerated + Hypothesis) + `retrieve` orchestration (unweighted RRF) + the SQL retrievers `_dense`/`_lexical`/`_fetch_chunks` mock-psycopg: asserts `%s::vector` cast, `embedding IS NOT NULL`, cosine `<=>` ASC, per-transaction `ivfflat.probes`, OR tsquery / DF pruning / `tsv @@ q` / `ts_rank_cd DESC`, `ANY(%s)` array bind, row→record mapping (all-null doc fields); `_lexical_tsquery` OR builder (stop-words, empty query, syntax can't leak; Hypothesis) | pure + patched retrievers + `MagicMock` cursor; Hypothesis |
 | `test_civic_api.py`             | 61    | Both endpoints: 422/503/401/409/500 + success/refusal/degradation, plus Hypothesis property sweeps (never-5xx, citations ⊆ retrieved, length boundary 0..2600, empty-retrieval refuses, exception never leaks, token gate holds, lock frees) | TestClient + stubbed boundaries; Hypothesis          |
 | `test_civic_ingest.py`          | 86    | fetch pagination/error-envelope/every-status/inter-page-sleep/settings-slug, normalize (all malformed cases), chunk boundaries (parametrized + Hypothesis invariants: total/non-empty/≤size/deterministic/no-Cf), upsert batching + no-chunk-skip-embed path, overlap>size correctness, orchestration skip/drop | `MockTransport` + patched embed/db; Hypothesis        |
 | `test_civic_db_logic.py`        | 34    | DDL/schema string contract, `init()`, `upsert_document` control flow                                 | `mock_conn`; Hypothesis                               |
-| `test_civic_config.py`          | 33    | Settings defaults, env overrides, case-insensitivity, no-fail-loud                                   | fresh `Settings()` + `setenv`; parametrize            |
+| `test_civic_config.py`          | 39    | Settings defaults, env overrides, case-insensitivity, no-fail-loud                                   | fresh `Settings()` + `setenv`; parametrize            |
 | `test_civic_legistar_errors.py` | 27    | the REAL Legistar error surface: every HTTP status, non-array 200 bodies, `Retry-After`, `$orderby`/`$skip` stability, 1000-row cap | `MockTransport`                                       |
 | `test_civic_endpoints.py`       | 25    | HTTP contract for both routers (parallel-window sibling of `test_civic_api.py`)                      | TestClient + stubbed boundaries                       |
 | `test_civic_sql.py`             | 8     | pure-SQL retriever helpers `_dense_candidates`/`_lexical_candidates`/`_fetch_chunks` (ids, row-mapping, asserted binds) | `MagicMock` cursor, no Postgres                       |
@@ -163,6 +160,7 @@ health-check failures in `test_civic_dbconfig.py` noted above. 786 civic tests a
 | `test_civic_citations.py`       | 3     | `extract_citations` / `verify_citations` pure helpers                                                | pure, `importorskip`                                  |
 | `test_civic_rrf.py`             | 6     | `reciprocal_rank_fusion` pure fusion                                                                 | pure, `importorskip`                                  |
 | `test_civic_db.py`              | 2     | Real pgvector schema init + upsert round-trip                                                        | **skipif** real Postgres                              |
+| `test_civic_retrieval_db.py`    | 6     | Real-Postgres retrievers: OR semantics finds partial matches, Postgres drops English stop-words, DF pruning keeps the rarest term, `ivfflat.probes` doesn't leak past its transaction | **skipif** real Postgres                              |
 | `test_civic_auth.py`            | 25    | civic user accounts: password hashing, session tokens, auth routes | — |
 | `test_civic_bills.py`           | 19    | browse listing + its HTTP route | — |
 | `test_civic_brief.py`           | 10    | advisory topic briefings (`brief.generate_brief`) + the `/brief` route | — |
@@ -174,8 +172,8 @@ health-check failures in `test_civic_dbconfig.py` noted above. 786 civic tests a
 | `test_civic_votes.py`           | 13    | roll-call vote ingestion + rollcall/member insights | — |
 | `test_civic_watchlist.py`       | 19    | server-side watchlist router and its DB helpers | — |
 
-Gated summary: **4 tests are Postgres-gated** (2 in `test_civic_db.py`, 2 in
-`test_civic_dbconfig.py`); everything else is pure/offline. **No test needs a
+Gated summary: **10 tests are Postgres-gated** (2 in `test_civic_db.py`, 2 in
+`test_civic_dbconfig.py`, 6 in `test_civic_retrieval_db.py`); everything else is pure/offline. **No test needs a
 real LLM or a network call** — the LLM and fastembed paths are always stubbed or
 faked. Hypothesis property sweeps live in `answer`, `api`, `dbconfig`,
 `db_logic`, `ingest`, `retrieval`, and `config`.

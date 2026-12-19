@@ -1,0 +1,108 @@
+{
+  "index": "current",
+  "n_queries": 300,
+  "k": 20,
+  "index_build_seconds": null,
+  "sweep": [
+    {
+      "probes": 1,
+      "recall_at_20": 0.3302,
+      "queries_with_full_recall": 0.0233,
+      "median_ms": 4.49,
+      "p95_ms": 9.48
+    },
+    {
+      "probes": 5,
+      "recall_at_20": 0.6562,
+      "queries_with_full_recall": 0.12,
+      "median_ms": 10.41,
+      "p95_ms": 14.99
+    },
+    {
+      "probes": 10,
+      "recall_at_20": 0.8098,
+      "queries_with_full_recall": 0.2367,
+      "median_ms": 15.61,
+      "p95_ms": 20.0
+    },
+    {
+      "probes": 20,
+      "recall_at_20": 0.9298,
+      "queries_with_full_recall": 0.4567,
+      "median_ms": 21.67,
+      "p95_ms": 24.8
+    },
+    {
+      "probes": 30,
+      "recall_at_20": 0.9683,
+      "queries_with_full_recall": 0.6767,
+      "median_ms": 25.3,
+      "p95_ms": 30.47
+    },
+    {
+      "probes": 40,
+      "recall_at_20": 0.9842,
+      "queries_with_full_recall": 0.8233,
+      "median_ms": 30.44,
+      "p95_ms": 33.93
+    },
+    {
+      "probes": 50,
+      "recall_at_20": 0.9987,
+      "queries_with_full_recall": 0.9833,
+      "median_ms": 57.32,
+      "p95_ms": 64.03
+    },
+    {
+      "probes": 100,
+      "recall_at_20": 0.9995,
+      "queries_with_full_recall": 0.99,
+      "median_ms": 56.91,
+      "p95_ms": 63.42
+    }
+  ],
+  "lexical_latency": {
+    "old_and_plainto": {
+      "median_ms": 0.72,
+      "p95_ms": 1.85,
+      "max_ms": 3.71,
+      "zero_result_queries": 129,
+      "known_item_hit_at_5": 0.5233
+    },
+    "or_ts_rank_cd_max_df_1": {
+      "median_ms": 324.4,
+      "p95_ms": 1425.72,
+      "max_ms": 5117.62,
+      "zero_result_queries": 0,
+      "known_item_hit_at_5": 0.5733
+    },
+    "or_ts_rank_cd_max_df_0.2": {
+      "median_ms": 325.37,
+      "p95_ms": 1297.59,
+      "max_ms": 5067.99,
+      "zero_result_queries": 0,
+      "known_item_hit_at_5": 0.58
+    },
+    "or_ts_rank_cd_max_df_0.1": {
+      "median_ms": 168.56,
+      "p95_ms": 778.3,
+      "max_ms": 4037.33,
+      "zero_result_queries": 0,
+      "known_item_hit_at_5": 0.6133
+    },
+    "or_ts_rank_cd_max_df_0.05": {
+      "median_ms": 62.76,
+      "p95_ms": 302.77,
+      "max_ms": 2356.46,
+      "zero_result_queries": 0,
+      "known_item_hit_at_5": 0.6233
+    },
+    "or_ts_rank_cd_max_df_0.02": {
+      "median_ms": 9.97,
+      "p95_ms": 61.67,
+      "max_ms": 721.39,
+      "zero_result_queries": 0,
+      "known_item_hit_at_5": 0.5733
+    }
+  }
+}

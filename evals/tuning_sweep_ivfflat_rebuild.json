@@ -1,0 +1,37 @@
+{
+  "index": "ivfflat-rebuild",
+  "n_queries": 300,
+  "k": 20,
+  "index_build_seconds": 1.0,
+  "sweep": [
+    {
+      "probes": 1,
+      "recall_at_20": 0.556,
+      "queries_with_full_recall": 0.2067,
+      "median_ms": 3.25,
+      "p95_ms": 3.77
+    },
+    {
+      "probes": 10,
+      "recall_at_20": 0.9352,
+      "queries_with_full_recall": 0.55,
+      "median_ms": 6.23,
+      "p95_ms": 7.32
+    },
+    {
+      "probes": 20,
+      "recall_at_20": 0.9775,
+      "queries_with_full_recall": 0.7533,
+      "median_ms": 9.6,
+      "p95_ms": 11.05
+    },
+    {
+      "probes": 40,
+      "recall_at_20": 0.9943,
+      "queries_with_full_recall": 0.9367,
+      "median_ms": 15.94,
+      "p95_ms": 17.95
+    }
+  ],
+  "lexical_latency": {}
+}
