@@ -30,6 +30,8 @@ CIVIC_DEFAULTS = {
     "anthropic_model": "claude-3-5-sonnet-latest",
     "legistar_client": "phila",
     "ingest_token": None,
+    "ivfflat_probes": 40,
+    "lexical_max_df": 0.05,
 }
 
 
@@ -96,6 +98,20 @@ def test_env_override_each_field(monkeypatch, env_key, env_val, field):
     s = _fresh_settings(monkeypatch)  # clear all first
     monkeypatch.setenv(env_key, env_val)
     assert getattr(Settings(), field) == env_val
+
+
+@pytest.mark.parametrize(
+    "env_key,env_val,field,expected",
+    [
+        ("IVFFLAT_PROBES", "100", "ivfflat_probes", 100),
+        ("LEXICAL_MAX_DF", "1.0", "lexical_max_df", 1.0),
+    ],
+)
+def test_env_override_numeric_retrieval_knobs(monkeypatch, env_key, env_val, field, expected):
+    # The retrieval tuning knobs are typed: env strings are parsed to int/float.
+    _fresh_settings(monkeypatch)
+    monkeypatch.setenv(env_key, env_val)
+    assert getattr(Settings(), field) == expected
 
 
 @pytest.mark.parametrize("env_key", ["ingest_token", "INGEST_TOKEN", "Ingest_Token"])

@@ -17,6 +17,21 @@ class Settings(BaseSettings):
     # matches the pgvector service credentials in docker-compose.yml.
     civic_database_url: str = "postgresql://tf:tf@localhost:5432/civicscope"
 
+    # How many IVFFlat lists the dense retriever scans per query (pgvector's
+    # ``ivfflat.probes``). The index is built with lists=100; pgvector's default
+    # of probes=1 scans ~1% of it and misses most true nearest neighbours.
+    # Applied per transaction in ``retrieval._dense_candidates``. Chosen from a
+    # recall-vs-latency sweep over held-out queries (evals/tuning_sweep.py), not
+    # from the gold questions. Higher = better recall, slower; 100 = exact search.
+    ivfflat_probes: int = 40
+
+    # The lexical (full-text) arm ORs the question's terms, then drops any stemmed
+    # term that occurs in more than this fraction of chunks (read from Postgres's
+    # ANALYZE statistics for civic_chunks.tsv). Such terms ("street", "shall",
+    # "provide") carry little signal and make an OR query match most of the table.
+    # Chosen on held-out title queries (evals/tuning_sweep.py), not the gold set.
+    lexical_max_df: float = 0.05
+
     # Local Ollama server + model for the cite-or-refuse synthesis step.
     # Runs fully local at $0 with no API key.
     ollama_host: str = "http://localhost:11434"

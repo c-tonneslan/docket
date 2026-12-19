@@ -160,6 +160,10 @@ _DDL_STATEMENTS = [
     "CREATE INDEX IF NOT EXISTS civic_chunks_tsv_gin ON civic_chunks USING gin (tsv);",
     # 5. IVFFlat index for approximate cosine nearest-neighbour over embeddings.
     #    vector_cosine_ops => distances are cosine; lists=100 is fine at this scale.
+    #    IVFFlat trains its list centroids when the index is BUILT, so an index
+    #    created here on an empty table recalls poorly once data arrives: run
+    #    ``REINDEX INDEX civic_chunks_embedding_ivfflat`` after a large ingest.
+    #    Queries set ``ivfflat.probes`` per transaction (settings.ivfflat_probes).
     "CREATE INDEX IF NOT EXISTS civic_chunks_embedding_ivfflat "
     "ON civic_chunks USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100);",
     # 6. Sponsors: who introduced each Matter (one row per document+sponsor).

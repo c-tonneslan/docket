@@ -239,13 +239,24 @@ class TestRetrieveOrchestration:
         )
 
     def test_returns_top_k_in_fused_order(self, monkeypatch):
-        # dense=[1,2,3] (weight 0.5), lexical=[3,2,1] (weight 1.0). The lexical arm
-        # is trusted 2x, so its ranking leads and the down-weighted dense arm only
-        # nudges: fused scores come out 3 > 2 > 1 -> lexical's order is preserved.
-        hydrate = {i: self._chunk(i) for i in (1, 2, 3)}
-        self._patch(monkeypatch, dense=[1, 2, 3], lexical=[3, 2, 1], hydrate=hydrate)
-        out = retrieval.retrieve("q", top_k=3)
-        assert [c.chunk_id for c in out] == [3, 2, 1]
+        # dense=[1,2,4], lexical=[3,2,5] with equal weights: 2 is in both lists so
+        # it leads; 1 and 3 are each a #1 in one list and tie, broken by id.
+        hydrate = {i: self._chunk(i) for i in (1, 2, 3, 4, 5)}
+        self._patch(monkeypatch, dense=[1, 2, 4], lexical=[3, 2, 5], hydrate=hydrate)
+        out = retrieval.retrieve("q", top_k=5)
+        assert [c.chunk_id for c in out] == [2, 1, 3, 4, 5]
+
+    def test_dense_only_candidate_can_outrank_lexical_ones(self, monkeypatch):
+        # Regression for the old 0.5/1.0 weighting, under which every lexical
+        # candidate beat every dense-only one. Dense #1 must now beat lexical #20.
+        lexical = list(range(100, 120))
+        hydrate = {i: self._chunk(i) for i in [7, *lexical]}
+        self._patch(monkeypatch, dense=[7], lexical=lexical, hydrate=hydrate)
+        out = [c.chunk_id for c in retrieval.retrieve("q", top_k=21)]
+        assert out.index(7) < out.index(119)
+
+    def test_fusion_is_unweighted(self):
+        assert retrieval.LEXICAL_WEIGHT == retrieval.DENSE_WEIGHT == 1.0
 
     def test_top_k_truncates(self, monkeypatch):
         hydrate = {i: self._chunk(i) for i in (1, 2, 3)}
@@ -422,6 +433,46 @@ class TestDenseCandidatesSQL:
         assert params[1] == k
 
 
+class TestDenseProbes:
+    """``ivfflat.probes`` is set per transaction before the ANN query."""
+
+    def _executes(self, conn):
+        return [c.args for c in conn._cur.execute.call_args_list]
+
+    def test_sets_probes_from_settings_before_the_query(self, monkeypatch):
+        monkeypatch.setattr(retrieval, "register_vector", lambda conn: None)
+        monkeypatch.setattr(retrieval.settings, "ivfflat_probes", 17)
+        conn = _mock_conn(fetchall_rows=[(1,)])
+        retrieval._dense_candidates(conn, [0.0] * 384, 20)
+        first, last = self._executes(conn)
+        assert first == ("SELECT set_config('ivfflat.probes', %s, true);", ("17",))
+        assert "<=>" in last[0]
+
+    def test_explicit_probes_override_the_setting(self, monkeypatch):
+        monkeypatch.setattr(retrieval, "register_vector", lambda conn: None)
+        monkeypatch.setattr(retrieval.settings, "ivfflat_probes", 17)
+        conn = _mock_conn(fetchall_rows=[])
+        retrieval._dense_candidates(conn, [0.0] * 384, 20, probes=3)
+        assert self._executes(conn)[0][1] == ("3",)
+
+    def test_setting_is_transaction_local(self, monkeypatch):
+        # is_local => true inside conn.transaction(): the probes value can't leak
+        # to the next borrower of a pooled connection.
+        monkeypatch.setattr(retrieval, "register_vector", lambda conn: None)
+        conn = _mock_conn(fetchall_rows=[])
+        retrieval._dense_candidates(conn, [0.0] * 384, 20)
+        conn.transaction.assert_called_once_with()
+        assert self._executes(conn)[0][0].endswith("true);")
+
+    def test_scoped_query_also_sets_probes(self, monkeypatch):
+        monkeypatch.setattr(retrieval, "register_vector", lambda conn: None)
+        conn = _mock_conn(fetchall_rows=[])
+        retrieval._dense_candidates(conn, [0.0] * 384, 20, jurisdiction="phila")
+        first, last = self._executes(conn)
+        assert "ivfflat.probes" in first[0]
+        assert "d.jurisdiction = %s" in last[0]
+
+
 class TestLexicalCandidatesSQL:
     def test_returns_ids_in_fetch_order(self):
         conn = _mock_conn(fetchall_rows=[(9,), (8,)])
@@ -431,11 +482,31 @@ class TestLexicalCandidatesSQL:
         conn = _mock_conn(fetchall_rows=[])
         assert retrieval._lexical_candidates(conn, "anything", 20) == []
 
-    def test_uses_plainto_tsquery(self):
+    def test_builds_or_tsquery_not_plainto(self):
+        # plainto_tsquery ANDs every term, so a natural-language question matched
+        # nothing. The terms are stemmed with the 'english' config and ORed.
         conn = _mock_conn(fetchall_rows=[(1,)])
         retrieval._lexical_candidates(conn, "trash pickup", 5)
         sql, _ = _sql_and_params(conn)
-        assert "plainto_tsquery('english', %s)" in sql
+        assert "to_tsvector('english', %s)" in sql
+        assert "string_agg(quote_literal(lexeme), ' | ')::tsquery" in sql
+        assert "plainto_tsquery" not in sql
+
+    def test_prunes_corpus_common_lexemes_but_keeps_the_rarest(self):
+        conn = _mock_conn(fetchall_rows=[(1,)])
+        retrieval._lexical_candidates(conn, "trash pickup", 5)
+        sql, _ = _sql_and_params(conn)
+        assert "most_common_elems" in sql and "attname = 'tsv'" in sql
+        assert "WHERE freq <= %s OR rarity = 1" in sql
+
+    def test_max_df_defaults_to_setting_and_can_be_overridden(self, monkeypatch):
+        monkeypatch.setattr(retrieval.settings, "lexical_max_df", 0.07)
+        conn = _mock_conn(fetchall_rows=[])
+        retrieval._lexical_candidates(conn, "trash pickup", 5)
+        assert _sql_and_params(conn)[1] == ("trash | pickup", 0.07, 5)
+        conn = _mock_conn(fetchall_rows=[])
+        retrieval._lexical_candidates(conn, "trash pickup", 5, max_df=1.0)
+        assert _sql_and_params(conn)[1] == ("trash | pickup", 1.0, 5)
 
     def test_filters_on_tsv_match(self):
         # The ``tsv @@ q`` WHERE clause keeps non-matching rows out of the lexical
@@ -445,20 +516,19 @@ class TestLexicalCandidatesSQL:
         sql, _ = _sql_and_params(conn)
         assert "tsv @@ q" in sql
 
-    def test_ranks_by_ts_rank_descending(self):
+    def test_ranks_by_ts_rank_cd_descending(self):
         conn = _mock_conn(fetchall_rows=[(1,)])
         retrieval._lexical_candidates(conn, "trash pickup", 5)
         sql, _ = _sql_and_params(conn)
-        # Higher ts_rank = better lexical match, so DESC.
-        assert "ORDER BY ts_rank(tsv, q) DESC" in sql
+        # Higher ts_rank_cd = better lexical match, so DESC; id breaks ties.
+        assert "ORDER BY ts_rank_cd(tsv, q) DESC, id" in sql
 
-    def test_binds_content_terms_then_limit(self):
-        # A query with no civic-generic terms passes through unchanged, so the
-        # bound param is just the query (content-reduced) followed by the limit.
+    def test_binds_or_expression_then_max_df_then_limit(self, monkeypatch):
+        monkeypatch.setattr(retrieval.settings, "lexical_max_df", 0.05)
         conn = _mock_conn(fetchall_rows=[(1,)])
         retrieval._lexical_candidates(conn, "trash pickup", 5)
         _sql, params = _sql_and_params(conn)
-        assert params == ("trash pickup", 5)
+        assert params == ("trash | pickup", 0.05, 5)
 
     def test_binds_reduced_content_terms_not_raw_query(self):
         # The lexical arm searches the DISCRIMINATIVE terms, not the raw question:
@@ -467,16 +537,87 @@ class TestLexicalCandidatesSQL:
         conn = _mock_conn(fetchall_rows=[(1,)])
         retrieval._lexical_candidates(conn, "What recent legislation concerns zoning?", 5)
         _sql, params = _sql_and_params(conn)
-        assert params[0] == "what zoning"  # "recent/legislation/concerns" stripped
+        assert params[0] == "what | zoning"  # "recent/legislation/concerns" stripped
 
-    @pytest.mark.parametrize("query", ["", "   ", "!@#$%", "café", "a" * 500])
+    @pytest.mark.parametrize("query", ["café", "a" * 500, "x-ray, 22nd st."])
     def test_odd_queries_do_not_crash_and_bind_a_string(self, query):
-        # Odd/empty/unicode text must not raise and must still bind a str param
-        # (content-reduction never turns a query into a non-string or None).
+        # Unicode / very long / punctuated text must not raise and must bind a
+        # non-empty str expression.
         conn = _mock_conn(fetchall_rows=[])
         retrieval._lexical_candidates(conn, query, 5)
         _sql, params = _sql_and_params(conn)
-        assert isinstance(params[0], str)
+        assert isinstance(params[0], str) and params[0]
+
+    @pytest.mark.parametrize("query", ["", "   ", "!@#$%", "?", "___"])
+    def test_wordless_query_skips_the_database(self, query):
+        # Nothing searchable -> no tsquery -> no round-trip, empty candidate list.
+        conn = _mock_conn(fetchall_rows=[(1,)])
+        assert retrieval._lexical_candidates(conn, query, 5) == []
+        conn.cursor.assert_not_called()
+
+
+class TestLexicalTsquery:
+    """The OR query builder behind the lexical arm (pure, no DB)."""
+
+    def test_terms_are_ored_not_anded(self):
+        assert retrieval._lexical_tsquery("bike lane spring garden") == (
+            "bike | lane | spring | garden")
+
+    def test_no_and_operator_ever_appears(self):
+        expr = retrieval._lexical_tsquery(
+            "Which bill authorized a bike lane on North 22nd Street between "
+            "Spring Garden Street and Green Street?")
+        assert "&" not in expr
+        assert expr.split(" | ")[:3] == ["which", "authorized", "a"]
+
+    def test_drops_civic_domain_stopwords(self):
+        assert retrieval._lexical_tsquery(
+            "What recent legislation concerns zoning?") == "what | zoning"
+
+    def test_every_domain_stopword_is_dropped(self):
+        q = " ".join(sorted(retrieval._DOMAIN_STOPWORDS)) + " parking"
+        assert retrieval._lexical_tsquery(q) == "parking"
+
+    def test_english_stopwords_are_left_for_postgres(self):
+        # to_tsquery('english', ...) removes "which/the/in" the same way the tsv
+        # column was built; dropping them here could disagree with the index.
+        assert retrieval._lexical_tsquery("the parking in which") == (
+            "the | parking | in | which")
+
+    def test_all_generic_query_falls_back_to_generic_terms(self):
+        # A question made only of civic-generic words still searches something.
+        assert retrieval._lexical_tsquery("legislation ordinance council") == (
+            "legislation | ordinance | council")
+
+    @pytest.mark.parametrize("query", ["", "   ", "\t\n", "!@#$%", "?!", "___", "--"])
+    def test_empty_or_wordless_query_returns_none(self, query):
+        assert retrieval._lexical_tsquery(query) is None
+
+    def test_lowercases_and_dedupes_in_order(self):
+        assert retrieval._lexical_tsquery("Fees FEES fees Late fees") == "fees | late"
+
+    def test_tsquery_syntax_cannot_leak_through(self):
+        # Operators/quotes/prefix marks are separators, never part of a term.
+        expr = retrieval._lexical_tsquery("a & b | !c (d) 'e':* f<->g")
+        assert expr == "a | b | c | d | e | f | g"
+
+    def test_keeps_bill_numbers_and_alphanumerics(self):
+        assert retrieval._lexical_tsquery("what does bill 260640 do on 22nd") == (
+            "what | does | 260640 | do | on | 22nd")
+
+    def test_unicode_word_is_preserved_whole(self):
+        assert retrieval._lexical_tsquery("café") == "café"
+
+    @given(st.text(max_size=200))
+    @hyp_settings(max_examples=300)
+    def test_output_is_none_or_or_joined_words(self, text):
+        expr = retrieval._lexical_tsquery(text)
+        if expr is None:
+            assert retrieval._WORD_RE.findall(text) == []
+            return
+        terms = expr.split(" | ")
+        assert terms and all(retrieval._WORD_RE.fullmatch(t) for t in terms)
+        assert len(terms) == len(set(terms))
 
 
 class TestContentTerms:
@@ -532,14 +673,17 @@ class TestJurisdictionFilter:
         sql, _ = _sql_and_params(conn)
         assert "civic_documents" not in sql
 
-    def test_lexical_scoped_query_joins_and_binds_jurisdiction(self):
+    def test_lexical_scoped_query_joins_and_binds_jurisdiction(self, monkeypatch):
+        monkeypatch.setattr(retrieval.settings, "lexical_max_df", 0.05)
         conn = _mock_conn(fetchall_rows=[(1,)])
         retrieval._lexical_candidates(conn, "zoning", 20, jurisdiction="chicago")
         sql, params = _sql_and_params(conn)
         assert "JOIN civic_documents d" in sql
         assert "d.jurisdiction = %s" in sql
-        # (content_terms, jurisdiction, k)
-        assert params == ("zoning", "chicago", 20)
+        # (OR expression, max_df, jurisdiction, k)
+        assert params == ("zoning", 0.05, "chicago", 20)
+        assert "to_tsvector('english', %s)" in sql
+        assert "ORDER BY ts_rank_cd(c.tsv, q) DESC, c.id" in sql
 
     def test_retrieve_threads_jurisdiction_to_both_retrievers(self, monkeypatch):
         seen = {}

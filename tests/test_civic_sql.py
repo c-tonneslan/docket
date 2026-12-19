@@ -61,10 +61,11 @@ class TestLexicalCandidates:
 
     def test_binds_query_and_limit(self):
         conn = _conn_with_rows([(1,)])
-        retrieval._lexical_candidates(conn, "trash pickup", 5)
+        retrieval._lexical_candidates(conn, "trash pickup", 5, max_df=0.05)
         sql, params = conn._cur.execute.call_args[0]
-        assert "plainto_tsquery" in sql and "ts_rank" in sql
-        assert params == ("trash pickup", 5)
+        assert "::tsquery" in sql and "plainto_tsquery" not in sql
+        assert "ts_rank_cd" in sql
+        assert params == ("trash | pickup", 0.05, 5)
 
 
 class TestFetchChunks:

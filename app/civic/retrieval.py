@@ -27,6 +27,7 @@ from pgvector.psycopg import register_vector
 
 from app.civic.db import get_conn
 from app.civic.embeddings import embed_query
+from app.config import settings
 
 
 @dataclass
@@ -65,16 +66,22 @@ CANDIDATE_K = 20
 # How many fused results to actually hand to the LLM as grounding context.
 DEFAULT_TOP_K = 6
 
-# Fusion weights (lexical, dense). After the domain-stopword sharpening
-# (``_DOMAIN_STOPWORDS``), the lexical arm is high-precision for civic topic
-# queries; the dense arm — cosine similarity over short, formulaic bill titles — is
-# noisier and tends to surface off-topic procedural records (budget speeches,
-# transmittal cover-letters). We therefore trust the lexical ranking more: it
-# contributes full weight, the dense ranking half. Dense is NOT dropped — it still
-# supplies paraphrase recall for questions whose wording matches no title token —
-# only down-weighted so it breaks ties rather than dominating the top-k.
+# Fusion weights (lexical, dense): classic, unweighted RRF.
+#
+# These used to be lexical 1.0 / dense 0.5, on the belief that the lexical arm was
+# the high-precision one. Two things retired that (see the README eval section):
+#   * the lexical arm was returning nothing for natural-language questions
+#     (plainto_tsquery ANDs every term), so the weighting had never been tested
+#     against real questions; once it returned candidates, the gold-set eval
+#     showed it far weaker than the dense arm (hit@5 0.22 vs 0.84);
+#   * at k=60 a 2:1 weighting means EVERY lexical candidate (worst: 1/(60+20) =
+#     0.0125) outranks EVERY dense-only candidate (best: 0.5/(60+1) = 0.0082), so
+#     the dense arm could only reorder items that lexical had already found.
+# Equal weights are the default from Cormack et al. The switch was prompted by the
+# gold-set result, but no other weights were tried; re-weighting should be done
+# on a larger held-out set, not the 32 gold questions.
 LEXICAL_WEIGHT = 1.0
-DENSE_WEIGHT = 0.5
+DENSE_WEIGHT = 1.0
 
 
 # ===========================================================================
@@ -134,7 +141,11 @@ def reciprocal_rank_fusion(
 
 
 def _dense_candidates(
-    conn, query_vector: list[float], k: int, jurisdiction: str | None = None
+    conn,
+    query_vector: list[float],
+    k: int,
+    jurisdiction: str | None = None,
+    probes: int | None = None,
 ) -> list[int]:
     """Top-k chunk ids by cosine distance (pgvector ``<=>`` operator).
 
@@ -147,10 +158,20 @@ def _dense_candidates(
     When ``jurisdiction`` is given, join the parent document (chunks carry no
     jurisdiction of their own) and restrict to that city; otherwise search the
     whole corpus with the original single-table query.
+
+    ``probes`` (default ``settings.ivfflat_probes``) sets pgvector's
+    ``ivfflat.probes`` for this query only: ``set_config(..., is_local => true)``
+    inside ``conn.transaction()`` scopes it to the transaction, so it never leaks
+    to other users of a pooled connection and works whether or not the connection
+    is in autocommit mode. pgvector's default of 1 probe scans ~1/100th of the
+    index and misses most true neighbours (see ``Settings.ivfflat_probes``).
     """
 
+    if probes is None:
+        probes = settings.ivfflat_probes
     register_vector(conn)
-    with conn.cursor() as cur:
+    with conn.transaction(), conn.cursor() as cur:
+        cur.execute("SELECT set_config('ivfflat.probes', %s, true);", (str(int(probes)),))
         if jurisdiction is None:
             cur.execute(
                 """
@@ -179,13 +200,13 @@ def _dense_candidates(
 
 # Civic-generic terms that appear in nearly every record ("bill", "ordinance",
 # "council") AND in the scaffolding of most questions ("what recent legislation
-# concerning ..."). Standard English stop-words are already dropped by
-# ``plainto_tsquery('english', ...)``; these are the DOMAIN stop-words it can't
-# know about. Left in the lexical query they match *everything* — a question about
-# "convenience fees" otherwise ranks every procedural communication that merely
-# contains the word "bill" above the actual fee ordinance. Stripping them lets the
-# DISCRIMINATIVE topic words ("convenience", "fees", "zoning") drive the lexical
-# rank. The dense (semantic) arm still sees the FULL query, so paraphrase recall is
+# concerning ..."). Standard English stop-words are already dropped by the
+# ``'english'`` text-search config (``to_tsquery`` / ``plainto_tsquery``); these
+# are the DOMAIN stop-words it can't know about. Left in the lexical query they
+# match *everything* — a question about "convenience fees" otherwise ranks every
+# procedural communication that merely contains the word "bill" above the actual
+# fee ordinance. Stripping them lets the DISCRIMINATIVE topic words
+# ("convenience", "fees", "zoning") drive the lexical rank. The dense (semantic) arm still sees the FULL query, so paraphrase recall is
 # untouched — this only sharpens the lexical arm.
 _DOMAIN_STOPWORDS = frozenset(
     {
@@ -209,56 +230,139 @@ def _content_terms(query: str) -> str:
     """Reduce a natural-language question to its discriminative topic words.
 
     Drops civic-generic terms (see ``_DOMAIN_STOPWORDS``) and returns the survivors
-    space-joined for ``plainto_tsquery``. If nothing survives — a question built
-    only of generic terms — returns the original ``query`` unchanged so the lexical
-    arm still runs rather than searching for an empty string.
+    space-joined for ``plainto_tsquery``. Used by the bill-listing topic filter
+    (``bills.py``), where AND semantics are what we want; the retrieval lexical
+    arm uses ``_lexical_tsquery`` (OR semantics) instead. If nothing survives — a
+    question built only of generic terms — returns the original ``query``
+    unchanged so the filter still runs rather than searching for an empty string.
     """
 
     terms = [w for w in _WORD_RE.findall(query.lower()) if w not in _DOMAIN_STOPWORDS]
     return " ".join(terms) if terms else query
 
 
-def _lexical_candidates(
-    conn, query: str, k: int, jurisdiction: str | None = None
-) -> list[int]:
-    """Top-k chunk ids by full-text relevance (``ts_rank`` over the tsv column).
+def _lexical_tsquery(query: str) -> str | None:
+    """Build an OR ``to_tsquery`` expression from a natural-language question.
 
-    ``plainto_tsquery`` turns the query into a tsquery (handles English stop-words
-    and stemming). ``ts_rank`` scores how well tsv matches it; higher is better,
-    hence DESC. Rows that don't match at all are filtered by the ``tsv @@ q`` WHERE
-    clause so they never enter the lexical ranking.
+    ``plainto_tsquery`` ANDs every term, so a full question ("which bill made
+    drugstores keep overdose-reversal medication in stock ...") only matches a
+    chunk that contains *every* word -- in practice none, so the lexical arm
+    returned nothing for natural-language questions. Here the terms are ORed
+    instead, and ``ts_rank_cd`` (cover density: more matched terms, closer
+    together, rank higher) orders the matches, so a chunk that hits several of the
+    discriminative words still floats to the top.
 
-    We feed ``_content_terms(query)`` rather than the raw question so civic-generic
-    words don't drown the discriminative topic words in the ranking (see
-    ``_DOMAIN_STOPWORDS``). When ``jurisdiction`` is given, join the parent document
-    and restrict to that city.
+    Stop-word handling:
+      * civic-generic words (``_DOMAIN_STOPWORDS``) are dropped here, so "bill" or
+        "ordinance" can't match half the corpus;
+      * ordinary English stop-words ("which", "the", "in") are left for
+        Postgres's ``'english'`` config, which removes them the same way the
+        ``tsv`` column was built, so indexing and querying can't disagree about
+        what a stop-word is;
+      * corpus-common words ("street", "shall", "provide") are dropped in SQL by
+        document frequency -- see ``_LEXICAL_TSQUERY_CTE``.
+
+    Terms are lower-cased, de-duplicated in order, and restricted to runs of
+    letters/digits (``_WORD_RE``), so nothing tsquery treats as syntax
+    (``& | ! ( ) : * '``) can reach the expression.
+
+    Falls back to the civic-generic words themselves when nothing else survives
+    (a question made only of generic words still searches something), and returns
+    ``None`` when the query has no words at all -- the caller then skips the
+    database round-trip.
     """
 
-    content = _content_terms(query)
+    words = list(dict.fromkeys(_WORD_RE.findall(query.lower())))
+    terms = [w for w in words if w not in _DOMAIN_STOPWORDS] or words
+    return " | ".join(terms) if terms else None
+
+
+# Turns the OR expression from ``_lexical_tsquery`` into the tsquery actually
+# searched, in one round-trip:
+#   1. ``to_tsvector('english', ...)`` stems the terms and drops English stop-words
+#      with the same config that built the ``tsv`` column;
+#   2. lexemes that ANALYZE's statistics say occur in more than ``max_df`` of all
+#      chunks (``pg_stats.most_common_elems`` for ``tsv``) are dropped -- they carry
+#      almost no ranking signal (``ts_rank_cd`` has no IDF term, so a chunk full of
+#      "street"/"shall"/"provide" would otherwise outrank the topical one), and
+#      they are what makes an OR query match most of the table and rank slowly;
+#   3. the rarest lexeme is always kept, so a question built only of common words
+#      still searches something;
+#   4. the survivors are ORed into a tsquery ``q`` (``NULL`` if nothing is left,
+#      which matches no rows).
+# Without statistics (a table never ANALYZEd) step 2 drops nothing.
+_LEXICAL_TSQUERY_CTE = """
+    WITH common AS (
+        SELECT u.lexeme, u.freq
+        FROM pg_stats s,
+             unnest(s.most_common_elems::text::text[], s.most_common_elem_freqs)
+                 AS u(lexeme, freq)
+        WHERE s.schemaname = current_schema()
+          AND s.tablename = 'civic_chunks' AND s.attname = 'tsv'
+    ),
+    terms AS (
+        SELECT t.lexeme, COALESCE(c.freq, 0) AS freq,
+               row_number() OVER (ORDER BY COALESCE(c.freq, 0), t.lexeme) AS rarity
+        FROM unnest(to_tsvector('english', %s)) AS t
+        LEFT JOIN common c ON c.lexeme = t.lexeme
+    ),
+    tsq AS (
+        SELECT string_agg(quote_literal(lexeme), ' | ')::tsquery AS q
+        FROM terms
+        WHERE freq <= %s OR rarity = 1
+    )
+"""
+
+
+def _lexical_candidates(
+    conn,
+    query: str,
+    k: int,
+    jurisdiction: str | None = None,
+    max_df: float | None = None,
+) -> list[int]:
+    """Top-k chunk ids by full-text relevance (``ts_rank_cd`` over the tsv column).
+
+    The question becomes an OR expression via ``_lexical_tsquery`` (see there for
+    why not ``plainto_tsquery``), which ``_LEXICAL_TSQUERY_CTE`` stems and prunes
+    of corpus-common lexemes (document frequency above ``max_df``, default
+    ``settings.lexical_max_df``). ``ts_rank_cd`` (cover density) scores each
+    matching chunk -- more query terms, closer together, rank higher -- hence
+    DESC, with chunk id as a deterministic tiebreak. Rows that don't match at all
+    are filtered by ``tsv @@ q`` so they never enter the lexical ranking. When
+    ``jurisdiction`` is given, join the parent document and restrict to that city.
+    """
+
+    expr = _lexical_tsquery(query)
+    if expr is None:
+        return []
+    if max_df is None:
+        max_df = settings.lexical_max_df
     with conn.cursor() as cur:
         if jurisdiction is None:
             cur.execute(
-                """
+                _LEXICAL_TSQUERY_CTE
+                + """
                 SELECT id
-                FROM civic_chunks, plainto_tsquery('english', %s) AS q
+                FROM civic_chunks, tsq
                 WHERE tsv @@ q
-                ORDER BY ts_rank(tsv, q) DESC
+                ORDER BY ts_rank_cd(tsv, q) DESC, id
                 LIMIT %s;
                 """,
-                (content, k),
+                (expr, max_df, k),
             )
         else:
             cur.execute(
-                """
+                _LEXICAL_TSQUERY_CTE
+                + """
                 SELECT c.id
                 FROM civic_chunks c
-                JOIN civic_documents d ON d.id = c.document_id,
-                     plainto_tsquery('english', %s) AS q
+                JOIN civic_documents d ON d.id = c.document_id, tsq
                 WHERE c.tsv @@ q AND d.jurisdiction = %s
-                ORDER BY ts_rank(c.tsv, q) DESC
+                ORDER BY ts_rank_cd(c.tsv, q) DESC, c.id
                 LIMIT %s;
                 """,
-                (content, jurisdiction, k),
+                (expr, max_df, jurisdiction, k),
             )
         return [row[0] for row in cur.fetchall()]
 
@@ -327,8 +431,8 @@ def retrieve(
         dense_ids = _dense_candidates(conn, query_vector, CANDIDATE_K, jurisdiction)
         lexical_ids = _lexical_candidates(conn, query, CANDIDATE_K, jurisdiction)
 
-        # Down-weight the noisier dense arm so the sharpened lexical arm leads (see
-        # LEXICAL_WEIGHT / DENSE_WEIGHT). Order here MUST match the weights order.
+        # Weights are positional (see LEXICAL_WEIGHT / DENSE_WEIGHT); order here
+        # MUST match the weights order.
         fused = reciprocal_rank_fusion(
             [dense_ids, lexical_ids], weights=[DENSE_WEIGHT, LEXICAL_WEIGHT]
         )
