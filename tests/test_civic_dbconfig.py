@@ -828,20 +828,28 @@ def test_db_module_reads_conninfo_off_the_singleton(no_real_pool, monkeypatch):
 
 @hyp_settings(max_examples=40, deadline=None)
 @given(value=st.text(min_size=1, max_size=60).filter(lambda s: "\x00" not in s))
-def test_property_ingest_token_env_roundtrips(monkeypatch, value):
-    for key in _ALL_ENV_KEYS:
-        monkeypatch.delenv(key, raising=False)
-    monkeypatch.setenv("INGEST_TOKEN", value)
-    assert Settings().ingest_token == value
+def test_property_ingest_token_env_roundtrips(value):
+    # Patch inside each example (not via the function-scoped ``monkeypatch``
+    # fixture, which Hypothesis would share across all examples) so every
+    # generated value starts from a clean env and is undone on exit.
+    with pytest.MonkeyPatch.context() as mp:
+        for key in _ALL_ENV_KEYS:
+            mp.delenv(key, raising=False)
+        mp.setenv("INGEST_TOKEN", value)
+        assert Settings().ingest_token == value
 
 
 @hyp_settings(max_examples=40, deadline=None)
 @given(url=st.text(min_size=1, max_size=80).filter(lambda s: "\x00" not in s))
-def test_property_civic_database_url_env_roundtrips(monkeypatch, url):
-    for key in _ALL_ENV_KEYS:
-        monkeypatch.delenv(key, raising=False)
-    monkeypatch.setenv("CIVIC_DATABASE_URL", url)
-    assert Settings().civic_database_url == url
+def test_property_civic_database_url_env_roundtrips(url):
+    # Patch inside each example (not via the function-scoped ``monkeypatch``
+    # fixture, which Hypothesis would share across all examples) so every
+    # generated value starts from a clean env and is undone on exit.
+    with pytest.MonkeyPatch.context() as mp:
+        for key in _ALL_ENV_KEYS:
+            mp.delenv(key, raising=False)
+        mp.setenv("CIVIC_DATABASE_URL", url)
+        assert Settings().civic_database_url == url
 
 
 # ===========================================================================
